@@ -1,0 +1,1316 @@
+﻿<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Smart Marketing Assistant for Indian Small Businesses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4121a7380f116726===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#FAF8F5',
+        'on-canvas': '#18181B',
+        'surface': '#FFFFFF',
+        'on-surface': '#18181B',
+        'surface-tinted': '#F3F0EB',
+        'on-surface-tinted': '#18181B',
+        'on-surface-muted': '#57534E',
+        'spotlight': '#1C1917',
+        'on-spotlight': '#FAF8F5',
+        'spotlight-border': '#292524',
+        'spotlight-muted': '#A8A29E',
+        'primary': '#EA580C',
+        'on-primary': '#212121',
+        'primary-hover': '#C2410C',
+        'primary-soft': '#FFF7ED',
+        'on-primary-soft': '#9A3412',
+        'emerald': '#059669',
+        'on-emerald': '#1C1C1C',
+        'emerald-soft': '#ECFDF5',
+        'on-emerald-soft': '#047857',
+        'marigold': '#D97706',
+        'marigold-soft': '#FFFBEB',
+        'on-marigold-soft': '#92400E',
+        'border-stone': '#E7E5E4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'kpi': ['"JetBrains Mono"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.44px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-micro': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'kpi-hero': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-devanagari { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased min-h-screen pb-20 md:pb-0">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-md bg-spotlight text-on-spotlight border border-spotlight-border shadow-lg transition-all duration-state-change">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+    <span id="toast-message" class="font-body text-body-medium">Action completed</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: FLOATING NAVIGATION & HIGH-ATTRACTION INTERACTIVE HERO      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 h-16 bg-canvas/90 backdrop-blur-md border-b border-border-stone">
+    <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between gap-4">
+      <!-- Left: Minimal geometric terracotta mark + Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-sm bg-primary flex items-center justify-center">
+          <svg class="w-4 h-4 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface tracking-tight">MarketMate AI</span>
+      </a>
+
+      <!-- Center: Section / View Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7">
+        <a href="#workspace" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Live Workspace</a>
+        <a href="#content-studio" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Content Studio</a>
+        <a href="#segments-festivals" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Segments &amp; Festivals</a>
+        <a href="#pricing" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Pricing in ₹</a>
+      </nav>
+
+      <!-- Right: Ghost Profile CTA + Saffron 1-Click Demo CTA -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#onboarding" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-md bg-surface text-on-surface border border-border-stone hover:bg-surface-tinted font-label text-label-lg transition-all duration-state-change">
+          Business Profile
+        </a>
+        <button id="nav-demo-btn" type="button" onclick="launchCafeDemo()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-label text-label-lg transition-all duration-state-change">
+          <i data-lucide="zap" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Launch 1-Click Café Demo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric 60/40 Split-Screen Hero with Warm Dot-Grid Paper Texture -->
+    <section class="bg-[radial-gradient(#E7E5E4_1px,transparent_1px)] [background-size:16px_16px]">
+      <div class="max-w-7xl mx-auto py-12 px-6">
+        <div class="grid grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Column (60% -> 7 cols on desktop) -->
+          <div class="col-span-12 lg:col-span-7 flex flex-col items-start gap-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border-stone shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+              <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">Built for Indian SMBs • English, Hinglish &amp; Hindi</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Write WhatsApp promos, plan festival offers, and track what sells—in 2 minutes.
+            </h1>
+
+            <p class="font-body text-title-md text-on-surface-muted max-w-prose text-pretty">
+              Enter your shop and products once. MarketMate AI creates ready-to-post WhatsApp broadcasts and Instagram captions, identifies your best local customer groups, and shows which discounts drive the most orders.
+            </p>
+
+            <!-- Dual CTA Row -->
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="button" onclick="launchCafeDemo()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-label text-label-lg transition-all duration-state-change">
+                <span>☕ Try Live Indiranagar Café Demo</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+              <a href="#onboarding" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-surface text-on-surface border border-border-stone hover:bg-surface-tinted font-label text-label-lg transition-all duration-state-change hover:-translate-y-0.5">
+                <span>Set Up My Business</span>
+              </a>
+            </div>
+
+            <!-- Compact Value Strip (3 inline micro-stats separated by vertical hairlines) -->
+            <div class="pt-2 flex flex-wrap items-center gap-y-2 gap-x-5 text-on-surface-muted">
+              <div class="flex items-center gap-2">
+                <i data-lucide="indian-rupee" class="w-4 h-4 text-primary-hover" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-body text-body-medium text-on-surface tabular-nums">Save ₹25,000/mo vs. agencies</span>
+              </div>
+              <span class="hidden sm:inline-block h-4 w-px bg-border-stone" aria-hidden="true"></span>
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-primary-hover" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-body text-body-medium text-on-surface">2-Min Campaign Launch</span>
+              </div>
+              <span class="hidden sm:inline-block h-4 w-px bg-border-stone" aria-hidden="true"></span>
+              <div class="flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-body text-body-medium text-on-surface">WhatsApp + Instagram Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (40% -> 5 cols on desktop): Deep Espresso Obsidian Interactive Live Preview Card -->
+          <div class="col-span-12 lg:col-span-5 relative pt-3">
+            <!-- Tilted Circular/Pill Stamp Badge Overlapping Top-Right -->
+            <div class="absolute -top-2 right-4 z-10 -rotate-2 px-3.5 py-1.5 rounded-full bg-marigold-soft text-on-marigold-soft border-2 border-on-canvas shadow-[2px_2px_0px_#18181B] font-mono text-mono-sm font-semibold tabular-nums">
+              ✦ No Agency Needed • ₹10/day
+            </div>
+
+            <div class="bg-spotlight text-on-spotlight border border-spotlight-border rounded-lg p-6 lg:p-8 shadow-[0_12px_32px_rgba(28,25,23,0.12)] flex flex-col gap-5">
+              <!-- Business Selector Pills -->
+              <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Select demo business">
+                <button type="button" onclick="setHeroBiz(&#39;cafe&#39;)" id="hero-biz-cafe" class="hero-biz-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-mono-sm">
+                  ☕ Brew &amp; Bake Café
+                </button>
+                <button type="button" onclick="setHeroBiz(&#39;boutique&#39;)" id="hero-biz-boutique" class="hero-biz-btn px-3 py-1.5 rounded-full bg-spotlight-border text-on-spotlight hover:bg-primary-hover hover:text-surface font-label text-mono-sm">
+                  👗 Jaipur Ethnic Studio
+                </button>
+                <button type="button" onclick="setHeroBiz(&#39;baker&#39;)" id="hero-biz-baker" class="hero-biz-btn px-3 py-1.5 rounded-full bg-spotlight-border text-on-spotlight hover:bg-primary-hover hover:text-surface font-label text-mono-sm">
+                  🧁 Mumbai Home Baker
+                </button>
+              </div>
+
+              <!-- Channel Toggle + Language Pill -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-spotlight-border">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setHeroChannel(&#39;whatsapp&#39;)" id="hero-ch-whatsapp" class="px-2.5 py-1 rounded-sm bg-emerald-soft text-on-emerald-soft font-label text-mono-sm">
+                    WhatsApp Promo
+                  </button>
+                  <button type="button" onclick="setHeroChannel(&#39;reel&#39;)" id="hero-ch-reel" class="px-2.5 py-1 rounded-sm text-spotlight-muted hover:text-on-spotlight font-label text-mono-sm">
+                    Instagram Reel
+                  </button>
+                  <button type="button" onclick="setHeroChannel(&#39;offer&#39;)" id="hero-ch-offer" class="px-2.5 py-1 rounded-sm text-spotlight-muted hover:text-on-spotlight font-label text-mono-sm">
+                    Festive Offer
+                  </button>
+                </div>
+                <button type="button" onclick="cycleHeroLang()" id="hero-lang-pill" class="px-2.5 py-1 rounded-full border border-spotlight-border text-on-spotlight font-mono text-mono-sm hover:bg-spotlight-border transition-colors">
+                  Hinglish
+                </button>
+              </div>
+
+              <!-- Authentic WhatsApp / Instagram Preview Body -->
+              <div class="bg-surface text-on-surface rounded-md p-4 border border-border-stone flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span id="hero-preview-sender" class="font-label text-mono-sm text-on-emerald-soft bg-emerald-soft px-2 py-0.5 rounded-full">
+                    WhatsApp Broadcast • 6:00 PM
+                  </span>
+                  <span id="hero-preview-loc" class="font-mono text-mono-sm text-on-surface-muted">Indiranagar</span>
+                </div>
+                <h2 id="hero-preview-title" class="font-title text-title-md text-on-surface">
+                  Monsoon Filter Coffee + Butter Croissant Combo @ ₹199
+                </h2>
+                <p id="hero-preview-copy" class="font-body text-body-md text-on-surface-muted leading-relaxed">
+                  &#34;Baarish + Filter Coffee = Perfect Evening! Indiranagar mein aaj shaam 7 PM se pehle yeh message dikhao aur pao Filter Coffee + Butter Croissant sirf ₹199 mein (Save ₹60).&#34;
+                </p>
+                <div class="pt-2 border-t border-dashed border-border-stone flex items-center justify-between text-mono-sm font-mono">
+                  <span class="text-on-surface-muted">CTA: Reply &#34;COFFEE&#34;</span>
+                  <span class="text-primary-hover font-semibold">Valid Today 4–7 PM</span>
+                </div>
+              </div>
+
+              <!-- Floating Emerald ROI Badge with Gentle Pulse -->
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-md bg-emerald-soft text-on-emerald-soft border border-emerald/20">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald animate-pulse shrink-0"></span>
+                  <i data-lucide="trending-up" class="w-4 h-4 shrink-0" stroke-width="2" aria-hidden="true"></i>
+                  <span class="font-label text-body-medium">Projected Weekend Lift</span>
+                </div>
+                <span id="hero-preview-roi" class="font-mono text-mono-md font-semibold tabular-nums">+₹14,850 (+2.4x)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: INTERACTIVE APP WORKSPACE (THE CORE PRD COMMAND CENTER)    -->
+    <!-- ===================================================================== -->
+    <section id="workspace" class="max-w-7xl mx-auto px-6 py-8">
+      <div class="bg-surface border border-border-stone rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(28,25,23,0.04)] flex flex-col md:flex-row">
+
+        <!-- Persistent 240px Left Navigation Rail -->
+        <aside class="w-full md:w-60 shrink-0 bg-surface border-b md:border-b-0 md:border-r border-border-stone p-4 hidden md:flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-5">
+            <!-- Active Business Switcher Card -->
+            <div class="p-3 rounded-md bg-surface-tinted border border-border-stone">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">Active Business</span>
+                <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <select id="workspace-biz-select" onchange="switchWorkspaceBiz(this.value)" aria-label="Switch active business" class="w-full bg-transparent border-0 p-0 font-title text-body-medium text-on-surface focus:ring-0 cursor-pointer">
+                <option value="cafe">☕ Brew &amp; Bake, Indiranagar • Café</option>
+                <option value="boutique">👗 Jaipur Ethnic Studio • Boutique</option>
+                <option value="baker">🧁 Mumbai Home Baker • Bakery</option>
+              </select>
+            </div>
+
+            <!-- Primary PRD Navigation Items -->
+            <nav aria-label="Workspace modules" class="flex flex-col gap-1">
+              <a href="#workspace" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary-soft text-on-primary-soft border-l-2 border-primary font-label text-label-lg">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span>Command Center</span>
+              </a>
+              <a href="#content-studio" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-tinted hover:text-on-surface font-body text-body-medium transition-colors">
+                <i data-lucide="sparkles" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span>AI Content Studio</span>
+              </a>
+              <a href="#festival-planner" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-tinted hover:text-on-surface font-body text-body-medium transition-colors">
+                <i data-lucide="calendar-days" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span>Campaign Planner</span>
+              </a>
+              <a href="#segments-festivals" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-tinted hover:text-on-surface font-body text-body-medium transition-colors">
+                <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span>Customer Segments</span>
+              </a>
+              <a href="#onboarding" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-tinted hover:text-on-surface font-body text-body-medium transition-colors">
+                <i data-lucide="store" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span>Business &amp; Products</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Bottom Rail Utility Card -->
+          <div class="p-3.5 rounded-md bg-surface-tinted border border-border-stone flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-mono-sm text-on-surface font-semibold">Free Starter Plan</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">7/10 AI</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-border-stone overflow-hidden">
+              <div class="h-full w-[70%] rounded-full bg-primary"></div>
+            </div>
+            <a href="#pricing" class="font-label text-mono-sm text-primary-hover hover:underline">
+              Upgrade to Growth ₹299/mo →
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main 12-Column Responsive Canvas -->
+        <div class="flex-1 flex flex-col min-w-0">
+          <!-- Sticky Workspace Top Action Bar -->
+          <div class="px-6 py-4 bg-surface border-b border-border-stone flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Marketing Command Center</h2>
+              <p id="workspace-subtitle" class="font-body text-body-md text-on-surface-muted">
+                Indiranagar, Bengaluru • Monsoon Weekend Campaign Active
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Segmented Language Switcher -->
+              <div class="inline-flex p-1 rounded-md bg-surface-tinted border border-border-stone" role="group" aria-label="Workspace language">
+                <button type="button" onclick="setWorkspaceLang(&#39;en&#39;)" id="ws-lang-en" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm transition-colors">English</button>
+                <button type="button" onclick="setWorkspaceLang(&#39;hinglish&#39;)" id="ws-lang-hinglish" class="px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm transition-colors">Hinglish</button>
+                <button type="button" onclick="setWorkspaceLang(&#39;hi&#39;)" id="ws-lang-hi" class="px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-devanagari text-mono-sm transition-colors">हिंदी</button>
+              </div>
+
+              <!-- Single Focal Primary Action Button with Stamp Physicality & Gentle Pulse -->
+              <button id="simulate-btn" type="button" onclick="simulate7DayCampaign()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-label text-label-lg transition-all duration-state-change">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-soft animate-pulse"></span>
+                <i data-lucide="play" class="w-4 h-4" stroke-width="2" aria-hidden="true"></i>
+                <span id="simulate-btn-label">Simulate 7-Day Campaign</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Asymmetric 12-Column Bento Grid -->
+          <div class="p-6 bg-canvas/60 grid grid-cols-12 gap-6">
+
+            <!-- ROW 1: Simulated Performance KPI Strip (4 cards x 3 cols) -->
+            <!-- Card 1: Local Reach -->
+            <article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface border border-border-stone rounded-lg p-5 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">Local Reach</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm tabular-nums">+38%</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <span id="kpi-reach" class="font-kpi text-kpi-hero text-on-surface tabular-nums">18,420</span>
+                <svg class="w-16 h-7 text-emerald" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                  <path d="M2 24 L14 19 L26 21 L38 12 L50 14 L62 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <span class="font-body text-mono-sm text-on-surface-muted">2km Indiranagar radius</span>
+            </article>
+
+            <!-- Card 2: WhatsApp Inquiries -->
+            <article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface border border-border-stone rounded-lg p-5 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">WhatsApp Inquiries</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm tabular-nums">+64%</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <span id="kpi-inquiries" class="font-kpi text-kpi-hero text-on-surface tabular-nums">312</span>
+                <span class="w-8 h-8 rounded-full bg-emerald-soft text-on-emerald-soft flex items-center justify-center">
+                  <i data-lucide="message-circle" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </span>
+              </div>
+              <span class="font-body text-mono-sm text-on-surface-muted">Direct reply &amp; click-to-chat</span>
+            </article>
+
+            <!-- Card 3: Offer Redemptions -->
+            <article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface border border-border-stone rounded-lg p-5 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">Offer Redemptions</span>
+                <span class="px-2 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm tabular-nums">30.1% conv.</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <span id="kpi-redemptions" class="font-kpi text-kpi-hero text-on-surface tabular-nums">94 orders</span>
+              </div>
+              <span class="font-body text-mono-sm text-on-surface-muted">₹199 Monsoon Combo</span>
+            </article>
+
+            <!-- Card 4: Estimated ROI -->
+            <article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface border border-border-stone rounded-lg p-5 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-micro uppercase tracking-wider text-on-surface-muted">Estimated ROI</span>
+                <span id="kpi-roi-badge" class="px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm tabular-nums">4.8x return</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <span id="kpi-roi" class="font-kpi text-kpi-hero text-on-surface tabular-nums">₹46,800</span>
+              </div>
+              <span class="font-body text-mono-sm text-on-surface-muted">Simulated 7-day net lift</span>
+            </article>
+
+            <!-- ROW 2: 7-Day Campaign Performance Chart (7 cols) + AI Optimization Coach (5 cols) -->
+            <!-- Left Hero Tile (col-span-7) -->
+            <div class="col-span-12 lg:col-span-7 bg-surface border border-border-stone rounded-lg p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] flex flex-col justify-between gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-title text-title-lg text-on-surface">7-Day Campaign Performance</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-tinted border border-border-stone font-mono text-mono-sm text-on-surface-muted">Simulated data</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-muted">WhatsApp Broadcasts vs. Instagram Posts (Mon–Sun)</p>
+                </div>
+
+                <!-- Channel Filter Pills -->
+                <div class="inline-flex p-1 rounded-md bg-surface-tinted border border-border-stone gap-1">
+                  <button type="button" onclick="filterChart(&#39;all&#39;)" id="chart-filter-all" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm">All</button>
+                  <button type="button" onclick="filterChart(&#39;wa&#39;)" id="chart-filter-wa" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm">WhatsApp</button>
+                  <button type="button" onclick="filterChart(&#39;ig&#39;)" id="chart-filter-ig" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm">Instagram</button>
+                </div>
+              </div>
+
+              <!-- Recharts-style Dual-Series SVG Chart with Visible Styled Hover Tooltip -->
+              <div class="relative w-full pt-4">
+                <!-- Active Floating Dark Tooltip (Pinned over Fri) -->
+                <div class="mb-3 inline-flex items-center gap-3 px-3.5 py-2 rounded-md bg-spotlight text-on-spotlight border border-spotlight-border shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-emerald"></span>
+                  <span id="chart-tooltip-text" class="font-mono text-mono-sm tabular-nums">Fri 6:00 PM • 68 WhatsApp Clicks • ₹9,400 Est. Sales</span>
+                </div>
+
+                <svg viewBox="0 0 600 220" class="w-full h-52 overflow-visible" role="img" aria-label="7-Day Campaign Performance Chart comparing WhatsApp Broadcasts and Instagram Posts">
+                  <defs>
+                    <linearGradient id="waGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#059669" stop-opacity="0.22"></stop>
+                      <stop offset="100%" stop-color="#059669" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                    <linearGradient id="igGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.16"></stop>
+                      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Dashed Horizontal Gridlines -->
+                  <line x1="40" y1="20" x2="580" y2="20" stroke="#E7E5E4" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="70" x2="580" y2="70" stroke="#E7E5E4" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="120" x2="580" y2="120" stroke="#E7E5E4" stroke-dasharray="4 4"></line>
+                  <line x1="40" y1="170" x2="580" y2="170" stroke="#E7E5E4" stroke-dasharray="4 4"></line>
+
+                  <!-- Y-Axis Labels -->
+                  <text x="8" y="24" fill="#57534E" font-size="11" font-family="JetBrains Mono, monospace">₹12k</text>
+                  <text x="12" y="74" fill="#57534E" font-size="11" font-family="JetBrains Mono, monospace">₹9k</text>
+                  <text x="12" y="124" fill="#57534E" font-size="11" font-family="JetBrains Mono, monospace">₹6k</text>
+                  <text x="12" y="174" fill="#57534E" font-size="11" font-family="JetBrains Mono, monospace">₹3k</text>
+
+                  <!-- Instagram Series (Saffron #EA580C) -->
+                  <g id="series-ig">
+                    <path d="M60 155 C110 148, 130 142, 145 140 C190 135, 210 138, 230 130 C280 122, 300 112, 315 110 C360 105, 385 95, 405 92 C450 88, 475 80, 495 82 C535 84, 555 76, 575 72 L575 180 L60 180 Z" fill="url(#igGrad)"></path>
+                    <path d="M60 155 C110 148, 130 142, 145 140 C190 135, 210 138, 230 130 C280 122, 300 112, 315 110 C360 105, 385 95, 405 92 C450 88, 475 80, 495 82 C535 84, 555 76, 575 72" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round"></path>
+                  </g>
+
+                  <!-- WhatsApp Series (Emerald #059669) -->
+                  <g id="series-wa">
+                    <path d="M60 140 C110 128, 130 118, 145 112 C190 102, 210 106, 230 92 C280 78, 300 68, 315 62 C360 55, 385 45, 405 42 C450 38, 475 30, 495 28 C535 32, 555 24, 575 20 L575 180 L60 180 Z" fill="url(#waGrad)"></path>
+                    <path d="M60 140 C110 128, 130 118, 145 112 C190 102, 210 106, 230 92 C280 78, 300 68, 315 62 C360 55, 385 45, 405 42 C450 38, 475 30, 495 28 C535 32, 555 24, 575 20" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"></path>
+                    <!-- Highlighted Friday Point -->
+                    <line x1="405" y1="20" x2="405" y2="180" stroke="#1C1917" stroke-dasharray="3 3" stroke-opacity="0.3"></line>
+                    <circle cx="405" cy="42" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="2"></circle>
+                  </g>
+
+                  <!-- X-Axis Labels -->
+                  <text x="52" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Mon</text>
+                  <text x="137" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Tue</text>
+                  <text x="220" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Wed</text>
+                  <text x="305" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Thu</text>
+                  <text x="398" y="202" fill="#18181B" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Fri</text>
+                  <text x="485" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Sat</text>
+                  <text x="564" y="202" fill="#57534E" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Sun</text>
+                </svg>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex flex-wrap items-center gap-6 pt-2 border-t border-border-stone">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald"></span>
+                  <span class="font-body text-body-medium text-on-surface">WhatsApp Broadcasts (2.4x conv.)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-primary"></span>
+                  <span class="font-body text-body-medium text-on-surface">Instagram Posts &amp; Reels</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Spotlight Tile (col-span-5): AI Optimization Coach in Deep Espresso Obsidian -->
+            <div class="col-span-12 lg:col-span-5 bg-spotlight text-on-spotlight border border-spotlight-border rounded-lg p-6 flex flex-col justify-between gap-5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-5 h-5 text-marigold" stroke-width="1.75" aria-hidden="true"></i>
+                  <h3 class="font-title text-title-lg text-on-spotlight">AI Optimization Coach</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-spotlight-border text-on-spotlight font-mono text-mono-sm">2 Insights</span>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <!-- Insight 1 -->
+                <div class="p-4 rounded-md bg-spotlight-border/60 border border-spotlight-border flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft font-label text-mono-sm font-semibold">High Impact • +28% ROI</span>
+                    <span class="font-mono text-mono-sm text-spotlight-muted">Timing</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-spotlight leading-relaxed">
+                    6 PM WhatsApp promos converted 2.4x higher than morning Instagram posts. Shift 60% of weekend effort to evening WhatsApp broadcasts.
+                  </p>
+                  <div>
+                    <button id="apply-insight-1" type="button" onclick="applyInsight(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary font-label text-mono-sm transition-all duration-state-change">
+                      <span>Apply to Planner →</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Insight 2 -->
+                <div class="p-4 rounded-md bg-spotlight-border/60 border border-spotlight-border flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-label text-mono-sm font-semibold">Offer Pricing</span>
+                    <span class="font-mono text-mono-sm text-spotlight-muted">Margin Safe</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-spotlight leading-relaxed">
+                    Combo offers priced under ₹249 drove 71% of redemptions. Test a ₹199 Monsoon Chai + Samosa Duo on Sunday.
+                  </p>
+                  <div>
+                    <a href="#content-studio" onclick="prefillOfferCopy()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-spotlight-muted/40 text-on-spotlight hover:bg-spotlight-border font-label text-mono-sm transition-all duration-state-change">
+                      <span>Generate Offer Copy →</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: INTEGRATED PRD MODULES SHOWCASE                            -->
+    <!-- ===================================================================== -->
+
+    <!-- MODULE A: AI Content Studio & Promo Builder (50/50 Desktop Split-Screen Card) -->
+    <section id="content-studio" class="max-w-7xl mx-auto px-6 py-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-label text-label-micro uppercase tracking-wider text-primary-hover">Module A • AI Content Studio</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-1">Zero-Jargon Promo &amp; Reel Builder</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted max-w-md">
+          Pick a product, goal, and language—get ready-to-send WhatsApp broadcasts, Instagram captions, and 30-second Reel scripts.
+        </p>
+      </div>
+
+      <div class="bg-surface border border-border-stone rounded-xl p-6 lg:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.04)] grid grid-cols-12 gap-8 items-start">
+        <!-- Left Input Pane (50% -> 6 cols) -->
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-5">
+          <!-- Product Selector -->
+          <div>
+            <label for="studio-product" class="block font-label text-label-lg text-on-surface mb-2">Hero Product / Combo</label>
+            <select id="studio-product" onchange="updateStudioPreview()" class="w-full rounded-md border border-border-stone bg-surface-tinted px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Filter Coffee + Butter Croissant Combo">Filter Coffee + Butter Croissant Combo</option>
+              <option value="Cold Brew + Warm Walnut Brownie">Cold Brew + Warm Walnut Brownie</option>
+              <option value="Monsoon Masala Chai + Samosa Duo">Monsoon Masala Chai + Samosa Duo</option>
+            </select>
+          </div>
+
+          <!-- Campaign Goal Pills -->
+          <div>
+            <span class="block font-label text-label-lg text-on-surface mb-2">Campaign Goal</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setStudioGoal(this, &#39;Boost Footfall&#39;)" class="studio-goal-btn px-3.5 py-2 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-body-medium">Boost Footfall</button>
+              <button type="button" onclick="setStudioGoal(this, &#39;Clear Stock&#39;)" class="studio-goal-btn px-3.5 py-2 rounded-full bg-surface text-on-surface-muted border border-border-stone hover:bg-surface-tinted font-label text-body-medium">Clear Stock</button>
+              <button type="button" onclick="setStudioGoal(this, &#39;Festive Rush&#39;)" class="studio-goal-btn px-3.5 py-2 rounded-full bg-surface text-on-surface-muted border border-border-stone hover:bg-surface-tinted font-label text-body-medium">Festive Rush</button>
+            </div>
+          </div>
+
+          <!-- Target Audience Dropdown -->
+          <div>
+            <label for="studio-audience" class="block font-label text-label-lg text-on-surface mb-2">Target Customer Segment</label>
+            <select id="studio-audience" onchange="updateStudioPreview()" class="w-full rounded-md border border-border-stone bg-surface-tinted px-4 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              <option value="Tech Park Office Crowd (2km)">Tech Park Office Crowd (Within 2km)</option>
+              <option value="Weekend Café Hoppers (Ages 20–30)">Weekend Café Hoppers (Ages 20–30)</option>
+              <option value="Local Family Shoppers">Local Family Shoppers (Festive Buyers)</option>
+            </select>
+          </div>
+
+          <!-- Discount / Offer Price Slider -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="studio-price" class="font-label text-label-lg text-on-surface">Combo Offer Price</label>
+              <span id="studio-price-val" class="font-mono text-mono-md font-semibold text-primary-hover tabular-nums">₹199</span>
+            </div>
+            <input id="studio-price" type="range" min="149" max="399" step="10" value="199" oninput="updateStudioPrice(this.value)" class="w-full accent-primary cursor-pointer">
+            <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted mt-1 tabular-nums">
+              <span>₹149</span>
+              <span>Guardrail: ≤30% discount</span>
+              <span>₹399</span>
+            </div>
+          </div>
+
+          <!-- Language Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span class="font-label text-label-lg text-on-surface">Output Language</span>
+            <div class="inline-flex p-1 rounded-md bg-surface-tinted border border-border-stone gap-1">
+              <button type="button" onclick="setStudioLang(&#39;en&#39;)" id="st-lang-en" class="px-3 py-1 rounded-sm text-on-surface-muted font-label text-mono-sm">English</button>
+              <button type="button" onclick="setStudioLang(&#39;hinglish&#39;)" id="st-lang-hinglish" class="px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm">Hinglish</button>
+              <button type="button" onclick="setStudioLang(&#39;hi&#39;)" id="st-lang-hi" class="px-3 py-1 rounded-sm text-on-surface-muted font-devanagari text-mono-sm">हिंदी</button>
+            </div>
+          </div>
+
+          <!-- Generate CTA -->
+          <button type="button" onclick="generateStudioKit()" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-label text-label-lg transition-all duration-state-change">
+            <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Generate Campaign Kit</span>
+          </button>
+        </div>
+
+        <!-- Right Live Preview Stage (50% -> 6 cols): Interactive Mobile Device Frame on Dot-Grid Paper Well -->
+        <div class="col-span-12 lg:col-span-6 flex flex-col items-center p-4 lg:p-6 rounded-xl bg-canvas bg-[radial-gradient(#E7E5E4_1px,transparent_1px)] [background-size:16px_16px] border border-border-stone">
+          <div class="w-full max-w-lg flex flex-col gap-4">
+            <!-- Tabs inside Preview -->
+            <div role="tablist" aria-label="Preview channels" class="flex flex-wrap sm:flex-nowrap items-center justify-between p-1 rounded-md bg-surface border border-border-stone gap-1 shadow-sm">
+              <button type="button" role="tab" aria-selected="true" onclick="setStudioTab(&#39;whatsapp&#39;)" id="st-tab-whatsapp" class="flex-1 px-2.5 py-1.5 rounded-sm bg-primary-soft text-on-primary-soft font-label text-mono-sm">WhatsApp Broadcast</button>
+              <button type="button" role="tab" aria-selected="false" onclick="setStudioTab(&#39;instagram&#39;)" id="st-tab-instagram" class="flex-1 px-2.5 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm">Instagram Caption</button>
+              <button type="button" role="tab" aria-selected="false" onclick="setStudioTab(&#39;poster&#39;)" id="st-tab-poster" class="flex-1 px-2.5 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm">Promo Poster</button>
+            </div>
+
+            <!-- Realistic Rounded Smartphone Bezel -->
+            <div class="rounded-xl border-4 border-spotlight bg-spotlight p-2 shadow-xl">
+              <div class="bg-surface rounded-lg overflow-hidden flex flex-col justify-between min-h-[280px]">
+                <!-- Live WhatsApp Green Header Bar (#075E54) -->
+                <div class="px-4 py-3 flex items-center justify-between text-surface" style="background-color: #075E54;">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-marigold-soft text-on-marigold-soft flex items-center justify-center font-headline text-body-medium font-bold">☕</span>
+                    <div>
+                      <p class="font-title text-body-medium text-surface leading-tight">Brew &amp; Bake Café</p>
+                      <p id="studio-preview-meta" class="font-mono text-[11px] text-emerald-soft/90">WhatsApp • Hinglish</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-[11px] font-semibold">Live</span>
+                </div>
+
+                <!-- Message Bubble Well -->
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4 bg-canvas/50">
+                  <div id="studio-preview-body" class="bg-surface border border-border-stone rounded-lg p-4 shadow-sm font-body text-body-md text-on-surface leading-relaxed">
+                    <p class="font-semibold mb-2">Baarish + Filter Coffee = Perfect Evening! ☕</p>
+                    <p class="text-on-surface-muted mb-3">
+                      Indiranagar mein kaam ke baad break chahiye? Show this WhatsApp message before 7 PM and enjoy our <strong class="text-on-surface">Filter Coffee + Butter Croissant Combo</strong> for just <strong class="text-primary-hover tabular-nums">₹199</strong>!
+                    </p>
+                    <p class="font-mono text-mono-sm text-on-emerald-soft">📍 100 Feet Rd, Indiranagar • Reply &#34;COMBO&#34; to reserve</p>
+                  </div>
+
+                  <!-- Instant Action Bar -->
+                  <div class="pt-3 border-t border-dashed border-border-stone flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="copyStudioText()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface hover:bg-surface-tinted border border-border-stone text-on-surface font-label text-mono-sm transition-colors">
+                      <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span>Copy Text</span>
+                    </button>
+                    <button type="button" onclick="regenerateHook()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface hover:bg-surface-tinted border border-border-stone text-on-surface font-label text-mono-sm transition-colors">
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span>Regenerate Hook</span>
+                    </button>
+                    <button type="button" onclick="showToast(&#39;Scheduled to Friday 6:00 PM Calendar&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-emerald-soft text-on-emerald-soft hover:bg-emerald hover:text-on-emerald font-label text-mono-sm transition-colors">
+                      <i data-lucide="calendar-plus" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span>Schedule</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE B: Customer Segmentation & Indian Festival Campaign Planner -->
+    <section id="segments-festivals" class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-label text-label-micro uppercase tracking-wider text-primary-hover">Module B • Segments &amp; Festival Calendar</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-1">Local Customer Personas &amp; Moment Planner</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-surface-tinted border border-border-stone font-mono text-mono-sm text-on-surface-muted">
+          AI-estimated from locality &amp; category
+        </span>
+      </div>
+
+      <!-- Top Row: 3-Column Persona Cards -->
+      <div class="grid grid-cols-12 gap-6 items-stretch">
+        <!-- Persona 1 -->
+        <article class="col-span-12 md:col-span-4 bg-surface border border-border-stone rounded-lg p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm font-semibold tabular-nums">92% Match</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">~6,400 reach</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">💼 Tech Park Office Crowd</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Within 2km • Peak 4–7 PM • Remote workers &amp; startup teams looking for afternoon caffeine.</p>
+            <div>
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted mb-1">
+                <span>Segment Affinity</span>
+                <span class="tabular-nums">92%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-tinted overflow-hidden">
+                <div class="h-full w-[92%] rounded-full bg-emerald"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-dashed border-border-stone flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm tabular-nums">Cold Brew + Brownie ₹199</span>
+            <button type="button" onclick="targetSegment(&#39;Tech Park Office Crowd (2km)&#39;)" class="font-label text-label-lg text-primary-hover hover:underline">Target Segment</button>
+          </div>
+        </article>
+
+        <!-- Persona 2 -->
+        <article class="col-span-12 md:col-span-4 bg-surface border border-border-stone rounded-lg p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm font-semibold tabular-nums">87% Match</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">~5,100 reach</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">☕ Weekend Café Hoppers</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Ages 20–30 • Sat–Sun • Drawn to aesthetic Reels, artisanal bakes, and rain-day combos.</p>
+            <div>
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted mb-1">
+                <span>Segment Affinity</span>
+                <span class="tabular-nums">87%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-tinted overflow-hidden">
+                <div class="h-full w-[87%] rounded-full bg-primary"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-dashed border-border-stone flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm tabular-nums">2 Coffees + Tart ₹349</span>
+            <button type="button" onclick="targetSegment(&#39;Weekend Café Hoppers (Ages 20–30)&#39;)" class="font-label text-label-lg text-primary-hover hover:underline">Target Segment</button>
+          </div>
+        </article>
+
+        <!-- Persona 3 -->
+        <article class="col-span-12 md:col-span-4 bg-surface border border-border-stone rounded-lg p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm font-semibold tabular-nums">79% Match</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">~4,200 reach</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface">👨‍👩‍👧‍👦 Local Family Shoppers</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Festive Bulk Buyers • High-intent evening walk-ins &amp; WhatsApp pre-order gift hampers.</p>
+            <div>
+              <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted mb-1">
+                <span>Segment Affinity</span>
+                <span class="tabular-nums">79%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-tinted overflow-hidden">
+                <div class="h-full w-[79%] rounded-full bg-marigold"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-dashed border-border-stone flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm tabular-nums">Family Box of 6 ₹499</span>
+            <button type="button" onclick="targetSegment(&#39;Local Family Shoppers&#39;)" class="font-label text-label-lg text-primary-hover hover:underline">Target Segment</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Strip: Indian Festival & Local Moment Campaign Timeline -->
+      <div id="festival-planner" class="bg-surface border border-border-stone rounded-xl p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-title text-title-lg text-on-surface">Indian Festival &amp; Local Moment Timeline</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Next 90 days of high-converting local moments—1-click to generate a 7-day plan.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-muted">4 Ready Moments</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Moment 1 -->
+          <div class="p-4 rounded-lg bg-canvas border border-border-stone hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-mono-sm text-on-surface-muted">This Friday</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-tinted text-on-surface font-mono text-mono-sm">Weekly</span>
+              </div>
+              <h4 class="font-title text-title-md text-on-surface">🎉 Weekend Rush</h4>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">BOGO Pastry after 5 PM</p>
+            </div>
+            <button type="button" onclick="showToast(&#39;7-Day Weekend Rush plan added to Command Center&#39;)" class="w-full py-2 rounded-md bg-surface border border-border-stone hover:bg-surface-tinted font-label text-mono-sm text-on-surface transition-colors">
+              Launch Campaign
+            </button>
+          </div>
+
+          <!-- Moment 2 (Active Monsoon Special — Coupon-Ticket Marigold Style) -->
+          <div class="p-4 rounded-lg bg-marigold-soft border-2 border-marigold shadow-[3px_3px_0px_#D97706] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-mono-sm text-on-marigold-soft font-semibold">Live Now</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-mono-sm font-semibold">● Active</span>
+              </div>
+              <h4 class="font-title text-title-md text-on-surface">🌧️ Monsoon Special</h4>
+              <div class="mt-2 pt-2 border-t border-dashed border-marigold/50">
+                <p class="font-body text-body-md text-on-marigold-soft font-medium">Filter Coffee + Croissant ₹199</p>
+              </div>
+            </div>
+            <button type="button" onclick="simulate7DayCampaign()" class="w-full py-2 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border border-on-canvas font-label text-mono-sm transition-colors">
+              View Active Metrics
+            </button>
+          </div>
+
+          <!-- Moment 3 -->
+          <div class="p-4 rounded-lg bg-canvas border border-border-stone hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-mono-sm text-on-surface-muted">Next Week</span>
+                <span class="px-2 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm">High Buzz</span>
+              </div>
+              <h4 class="font-title text-title-md text-on-surface">🏏 IPL Match Night</h4>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Match-Hour Snack Box ₹249</p>
+            </div>
+            <button type="button" onclick="showToast(&#39;IPL Match Night 7-day campaign generated&#39;)" class="w-full py-2 rounded-md bg-surface border border-border-stone hover:bg-surface-tinted font-label text-mono-sm text-on-surface transition-colors">
+              Launch Campaign
+            </button>
+          </div>
+
+          <!-- Moment 4 -->
+          <div class="p-4 rounded-lg bg-canvas border border-border-stone hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-mono-sm text-on-surface-muted">Upcoming</span>
+                <span class="px-2 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft font-mono text-mono-sm">Peak ROI</span>
+              </div>
+              <h4 class="font-title text-title-md text-on-surface">🪔 Diwali Gifting Sale</h4>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Artisan Hamper Pre-Order ₹499</p>
+            </div>
+            <button type="button" onclick="showToast(&#39;Diwali Gifting 7-day campaign generated&#39;)" class="w-full py-2 rounded-md bg-surface border border-border-stone hover:bg-surface-tinted font-label text-mono-sm text-on-surface transition-colors">
+              Launch Campaign
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE C: Business Profile Onboarding & India-First INR Pricing Strip -->
+    <section id="onboarding" class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-10">
+      <!-- Compact 4-Field Quick Onboarding Preview Card -->
+      <div class="bg-surface border border-border-stone rounded-xl p-6 lg:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.04)] grid grid-cols-12 gap-6 items-center">
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-3">
+          <span class="font-label text-label-micro uppercase tracking-wider text-primary-hover">Module C • 60-Second Onboarding</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Set Up Once. Every AI Campaign Speaks Your Shop&#39;s Voice.</h2>
+          <p class="font-body text-body-md text-on-surface-muted">
+            No marketing skills needed. Enter 4 quick details or load a demo shop to tailor every WhatsApp message, offer, and festival plan.
+          </p>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ob-name" class="block font-label text-mono-sm text-on-surface-muted mb-1">Business Name</label>
+            <input id="ob-name" type="text" value="Brew &amp; Bake Café" class="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface">
+          </div>
+          <div>
+            <label for="ob-cat" class="block font-label text-mono-sm text-on-surface-muted mb-1">Category</label>
+            <select id="ob-cat" class="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface">
+              <option>Specialty Café / Bakery</option>
+              <option>Ethnic Boutique / Apparel</option>
+              <option>Home Baker / Cloud Kitchen</option>
+              <option>Kirana / Local Retail</option>
+            </select>
+          </div>
+          <div>
+            <label for="ob-loc" class="block font-label text-mono-sm text-on-surface-muted mb-1">City &amp; Locality</label>
+            <input id="ob-loc" type="text" value="Indiranagar, Bengaluru" class="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface">
+          </div>
+          <div>
+            <span class="block font-label text-mono-sm text-on-surface-muted mb-1">Brand Vibe</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-mono-sm">Cozy &amp; Hip</span>
+              <span class="px-2.5 py-1.5 rounded-full bg-surface-tinted text-on-surface-muted font-label text-mono-sm">Traditional</span>
+              <span class="px-2.5 py-1.5 rounded-full bg-surface-tinted text-on-surface-muted font-label text-mono-sm">Budget-Friendly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- India-First INR Pricing Row -->
+      <div id="pricing" class="flex flex-col gap-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="font-label text-label-micro uppercase tracking-wider text-primary-hover">Transparent INR Pricing</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-1">Built for Indian Shops—Not ₹25,000/mo Agency Retainers</h2>
+          <p class="font-body text-body-md text-on-surface-muted mt-2">
+            Save ₹14,000–₹29,000/month (~95%) compared to local agencies and freelancers. Pay easily via UPI / Razorpay AutoPay.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+          <!-- Tier 1: Starter Free -->
+          <article class="col-span-12 md:col-span-4 bg-surface border border-border-stone rounded-xl p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface">Starter Free</h3>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Try the full demo &amp; 1st campaign</p>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-kpi text-headline-lg text-on-surface tabular-nums">₹0</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">/mo</span>
+              </div>
+              <ul class="mt-5 flex flex-col gap-2.5 font-body text-body-md text-on-surface-muted">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> 1 business profile</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> 10 AI generations / month</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> 7-day simulated analytics</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showToast(&#39;Started Free Plan&#39;)" class="w-full py-2.5 rounded-md bg-surface-tinted hover:bg-border-stone text-on-surface font-label text-label-lg transition-colors">
+              Start Free
+            </button>
+          </article>
+
+          <!-- Tier 2: Growth Popular ₹299/mo (Highlighted with Marigold Coupon-Ticket Style) -->
+          <article class="col-span-12 md:col-span-4 bg-marigold-soft/40 border-2 border-marigold rounded-xl p-6 shadow-[4px_4px_0px_#D97706] hover:-translate-y-1 hover:rotate-[0.4deg] transition-transform duration-200 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-title text-title-lg text-on-surface">Growth Popular</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-marigold-soft text-on-marigold-soft border border-marigold font-label text-mono-sm font-semibold">★ Most Popular</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted">Everything for daily WhatsApp &amp; Reel growth</p>
+              <div class="mt-4 pb-4 border-b border-dashed border-marigold/60 flex items-center gap-1.5">
+                <span class="font-kpi text-headline-lg text-on-surface tabular-nums">₹299</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">/mo</span>
+                <span class="ml-auto px-2 py-0.5 rounded-full bg-emerald-soft text-on-emerald-soft font-mono text-[11px] font-semibold">₹10/day</span>
+              </div>
+              <ul class="mt-5 flex flex-col gap-2.5 font-body text-body-md text-on-surface">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> 100 AI generations / month</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> English, Hinglish &amp; Hindi</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> 90-day Indian Festival Calendar</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> Local Customer Segments</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showToast(&#39;UPI / Razorpay checkout ready for Growth ₹299/mo&#39;)" class="w-full py-2.5 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-label text-label-lg transition-all">
+              Choose Growth • ₹299/mo
+            </button>
+          </article>
+
+          <!-- Tier 3: Pro Multi-Outlet ₹799/mo -->
+          <article class="col-span-12 md:col-span-4 bg-surface border border-border-stone rounded-xl p-6 shadow-[0_2px_12px_rgba(28,25,23,0.04)] flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface">Pro Multi-Outlet</h3>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Unlimited AI + optimization loop</p>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-kpi text-headline-lg text-on-surface tabular-nums">₹799</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">/mo</span>
+              </div>
+              <ul class="mt-5 flex flex-col gap-2.5 font-body text-body-md text-on-surface-muted">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> Unlimited AI generations</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> Up to 3 shop outlets</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald shrink-0" stroke-width="2"></i> AI Optimization Coach + Posters</li>
+              </ul>
+            </div>
+            <button type="button" onclick="showToast(&#39;UPI / Razorpay checkout ready for Pro ₹799/mo&#39;)" class="w-full py-2.5 rounded-md bg-surface-tinted hover:bg-border-stone text-on-surface font-label text-label-lg transition-colors">
+              Choose Pro • ₹799/mo
+            </button>
+          </article>
+        </div>
+
+        <!-- Trust Badge -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-soft text-on-emerald-soft font-label text-mono-sm">
+            <i data-lucide="shield-check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            Pay easily via UPI / Razorpay • Cancel anytime
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (<768px) -->
+  <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border-stone px-2 py-2 grid grid-cols-4 gap-1">
+    <a href="#workspace" class="flex flex-col items-center gap-0.5 py-1 text-primary-hover">
+      <i data-lucide="layout-dashboard" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+      <span class="font-label text-[11px]">Command</span>
+    </a>
+    <a href="#content-studio" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted">
+      <i data-lucide="sparkles" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+      <span class="font-label text-[11px]">Studio</span>
+    </a>
+    <a href="#segments-festivals" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted">
+      <i data-lucide="users" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+      <span class="font-label text-[11px]">Segments</span>
+    </a>
+    <a href="#pricing" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted">
+      <i data-lucide="indian-rupee" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+      <span class="font-label text-[11px]">Pricing</span>
+    </a>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+
+    const heroData = {
+      cafe: {
+        loc: 'Indiranagar',
+        title: 'Monsoon Filter Coffee + Butter Croissant Combo @ ₹199',
+        roi: '+₹14,850 (+2.4x)',
+        whatsapp: {
+          hinglish: '"Baarish + Filter Coffee = Perfect Evening! Indiranagar mein aaj shaam 7 PM se pehle yeh message dikhao aur pao Filter Coffee + Butter Croissant sirf ₹199 mein (Save ₹60)."',
+          en: '"Rainy evening calls for warm Filter Coffee! Walk into Brew & Bake Indiranagar before 7 PM today for our Filter Coffee + Butter Croissant Combo at ₹199 (Save ₹60)."',
+          hi: '"बारिश और फ़िल्टर कॉफ़ी = परफेक्ट शाम! आज शाम 7 बजे से पहले यह मैसेज दिखाएं और ₹199 में कॉफ़ी + क्रोइसैन कॉम्बो पाएं।"'
+        },
+        reel: {
+          hinglish: 'Hook (0–3s): "Indiranagar ki baarish aur ₹199 ka best coffee combo!" Scene: Rain on café window -> fresh pour -> crispy croissant.',
+          en: 'Hook (0–3s): "Your ₹199 rainy-day escape in Indiranagar!" Scene: Steam rising from filter coffee -> flaky butter croissant.',
+          hi: 'हुक (0–3s): "इंदिरानगर की बारिश और ₹199 का बेस्ट कॉफ़ी कॉम्बो!"'
+        },
+        offer: {
+          hinglish: 'Monsoon Combo: Filter Coffee + Butter Croissant at ₹199 (Original ₹259 • 23% Off).',
+          en: 'Monsoon Combo: Filter Coffee + Butter Croissant at ₹199 (Original ₹259 • 23% Off).',
+          hi: 'मानसून कॉम्बो: फ़िल्टर कॉफ़ी + बटर क्रोइसैन सिर्फ़ ₹199 में।'
+        }
+      },
+      boutique: {
+        loc: 'MI Road, Jaipur',
+        title: 'Festive Block-Print Kurta + Dupatta Set @ ₹1,499',
+        roi: '+₹28,400 (+3.1x)',
+        whatsapp: {
+          hinglish: '"Festive season ready? MI Road studio mein naya Handblock Kurta Set sirf ₹1,499 mein! Aaj hi WhatsApp par size book karo."',
+          en: '"Festive wardrobe refresh! Visit Jaipur Ethnic Studio on MI Road for our new Handblock Kurta + Dupatta Set at ₹1,499."',
+          hi: '"त्योहार की तैयारी! एमआई रोड स्टूडियो में नया हैंडब्लॉक कुर्ता सेट सिर्फ़ ₹1,499 में।"'
+        },
+        reel: {
+          hinglish: 'Hook (0–3s): "Jaipur ki sabse sundar festive kurti sirf ₹1,499 mein!" Scene: Twirl transition in mirror.',
+          en: 'Hook (0–3s): "Handcrafted Jaipur block prints under ₹1,500!" Scene: Fabric close-up -> full outfit.',
+          hi: 'हुक (0–3s): "जयपुर की सबसे सुंदर फेस्टिव कुर्ती सिर्फ़ ₹1,499 में!"'
+        },
+        offer: {
+          hinglish: 'Diwali Preview Offer: Buy 2 Kurta Sets, get Flat ₹300 Off + Free Alteration.',
+          en: 'Diwali Preview Offer: Buy 2 Kurta Sets, get Flat ₹300 Off + Free Alteration.',
+          hi: 'दिवाली प्रीव्यू ऑफर: 2 कुर्ता सेट पर ₹300 की सीधी छूट।'
+        }
+      },
+      baker: {
+        loc: 'Bandra, Mumbai',
+        title: 'Weekend Belgian Truffle Cupcake Box (4 pcs) @ ₹349',
+        roi: '+₹11,200 (+2.1x)',
+        whatsapp: {
+          hinglish: '"Weekend sweet cravings? Bandra mein fresh-baked Belgian Truffle Cupcakes (Box of 4) sirf ₹349! Pre-order by 5 PM for free delivery."',
+          en: '"Weekend sweet cravings sorted! Fresh-baked Belgian Truffle Cupcakes (Box of 4) at ₹349 in Bandra. Reply YES to pre-order."',
+          hi: '"वीकेंड स्वीट क्रेविंग्स! बांद्रा में फ्रेश बेल्जियन ट्रफल कपकेक बॉक्स सिर्फ़ ₹349 में।"'
+        },
+        reel: {
+          hinglish: 'Hook (0–3s): "Bandra ka freshest truffle cupcake box sirf ₹349 mein!" Scene: Chocolate ganache pour.',
+          en: 'Hook (0–3s): "Fresh out of my Bandra oven—4 Belgian Truffle Cupcakes for ₹349!"',
+          hi: 'हुक (0–3s): "बांद्रा का फ्रेश ट्रफल कपकेक बॉक्स सिर्फ़ ₹349 में!"'
+        },
+        offer: {
+          hinglish: 'Repeat Buyer Perk: Order any ₹349 Cupcake Box and get 1 Brownie Bite free.',
+          en: 'Repeat Buyer Perk: Order any ₹349 Cupcake Box and get 1 Brownie Bite free.',
+          hi: 'रिपीट बायर ऑफर: ₹349 के कपकेक बॉक्स के साथ 1 ब्राउनी बाइट मुफ़्त।'
+        }
+      }
+    };
+
+    let heroState = { biz: 'cafe', ch: 'whatsapp', lang: 'hinglish' };
+    let studioState = { lang: 'hinglish', tab: 'whatsapp', goal: 'Boost Footfall', price: 199 };
+
+    function renderHeroPreview() {
+      const d = heroData[heroState.biz];
+      document.getElementById('hero-preview-loc').textContent = d.loc;
+      document.getElementById('hero-preview-title').textContent = d.title;
+      document.getElementById('hero-preview-roi').textContent = d.roi;
+      const chKey = heroState.ch;
+      document.getElementById('hero-preview-copy').textContent = d[chKey][heroState.lang];
+      const chLabels = { whatsapp: 'WhatsApp Broadcast • 6:00 PM', reel: 'Instagram Reel Script • 20s', offer: 'Festive Combo Offer' };
+      document.getElementById('hero-preview-sender').textContent = chLabels[chKey];
+      const langNames = { hinglish: 'Hinglish', en: 'English', hi: 'हिंदी' };
+      document.getElementById('hero-lang-pill').textContent = langNames[heroState.lang];
+    }
+
+    function setHeroBiz(biz) {
+      heroState.biz = biz;
+      ['cafe', 'boutique', 'baker'].forEach(b => {
+        const el = document.getElementById('hero-biz-' + b);
+        if (b === biz) {
+          el.className = 'hero-biz-btn px-3 py-1.5 rounded-full bg-primary-hover text-surface font-label text-mono-sm transition-all duration-state-change';
+        } else {
+          el.className = 'hero-biz-btn px-3 py-1.5 rounded-full bg-spotlight-border text-spotlight-muted hover:text-on-spotlight font-label text-mono-sm transition-all duration-state-change';
+        }
+      });
+      renderHeroPreview();
+    }
+
+    function setHeroChannel(ch) {
+      heroState.ch = ch;
+      ['whatsapp', 'reel', 'offer'].forEach(c => {
+        const el = document.getElementById('hero-ch-' + c);
+        if (c === ch) {
+          el.className = 'px-2.5 py-1 rounded-sm bg-emerald-soft text-on-emerald-soft font-label text-mono-sm';
+        } else {
+          el.className = 'px-2.5 py-1 rounded-sm text-spotlight-muted hover:text-on-spotlight font-label text-mono-sm';
+        }
+      });
+      renderHeroPreview();
+    }
+
+    function cycleHeroLang() {
+      const order = ['hinglish', 'en', 'hi'];
+      heroState.lang = order[(order.indexOf(heroState.lang) + 1) % order.length];
+      renderHeroPreview();
+    }
+
+    function launchCafeDemo() {
+      setHeroBiz('cafe');
+      document.getElementById('workspace-biz-select').value = 'cafe';
+      switchWorkspaceBiz('cafe');
+      document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+      showToast('Loaded Brew & Bake Café, Indiranagar demo');
+    }
+
+    function switchWorkspaceBiz(biz) {
+      const subs = {
+        cafe: 'Indiranagar, Bengaluru • Monsoon Weekend Campaign Active',
+        boutique: 'MI Road, Jaipur • Festive Handblock Preview Active',
+        baker: 'Bandra, Mumbai • Weekend Pre-Order Campaign Active'
+      };
+      document.getElementById('workspace-subtitle').textContent = subs[biz];
+      setHeroBiz(biz);
+    }
+
+    function setWorkspaceLang(lang) {
+      ['en', 'hinglish', 'hi'].forEach(l => {
+        const el = document.getElementById('ws-lang-' + l);
+        el.className = l === lang
+          ? 'px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm transition-colors'
+          : 'px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm transition-colors';
+      });
+      setStudioLang(lang);
+      showToast('Workspace language switched to ' + (lang === 'hi' ? 'हिंदी' : lang === 'en' ? 'English' : 'Hinglish'));
+    }
+
+    function simulate7DayCampaign() {
+      const btnLabel = document.getElementById('simulate-btn-label');
+      btnLabel.textContent = 'Simulating 7 Days...';
+      const steps = [
+        { reach: '6,140', inq: '98', red: '28 orders', roi: '₹14,200', badge: '2.9x return' },
+        { reach: '12,890', inq: '204', red: '61 orders', roi: '₹30,450', badge: '3.8x return' },
+        { reach: '18,420', inq: '312', red: '94 orders', roi: '₹46,800', badge: '4.8x return' }
+      ];
+      steps.forEach((s, idx) => {
+        setTimeout(() => {
+          document.getElementById('kpi-reach').textContent = s.reach;
+          document.getElementById('kpi-inquiries').textContent = s.inq;
+          document.getElementById('kpi-redemptions').textContent = s.red;
+          document.getElementById('kpi-roi').textContent = s.roi;
+          document.getElementById('kpi-roi-badge').textContent = s.badge;
+          if (idx === steps.length - 1) {
+            btnLabel.textContent = 'Simulate 7-Day Campaign';
+            showToast('7-Day Campaign Simulation complete: ₹46,800 Est. ROI');
+          }
+        }, (idx + 1) * 280);
+      });
+    }
+
+    function filterChart(mode) {
+      ['all', 'wa', 'ig'].forEach(m => {
+        const el = document.getElementById('chart-filter-' + m);
+        el.className = m === mode
+          ? 'px-2.5 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm'
+          : 'px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm';
+      });
+      document.getElementById('series-wa').style.opacity = (mode === 'ig') ? '0.15' : '1';
+      document.getElementById('series-ig').style.opacity = (mode === 'wa') ? '0.15' : '1';
+    }
+
+    function applyInsight(btn) {
+      btn.textContent = 'Applied to Planner ✓';
+      btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-emerald-soft text-on-emerald-soft font-label text-mono-sm';
+      document.getElementById('kpi-roi').textContent = '₹59,900';
+      document.getElementById('kpi-roi-badge').textContent = '5.9x projected';
+      showToast('Shifted 60% effort to 6 PM WhatsApp broadcasts (+28% projected ROI)');
+    }
+
+    function prefillOfferCopy() {
+      document.getElementById('studio-product').value = 'Monsoon Masala Chai + Samosa Duo';
+      updateStudioPrice(199);
+      document.getElementById('studio-price').value = 199;
+      updateStudioPreview();
+    }
+
+    function setStudioGoal(btn, goal) {
+      studioState.goal = goal;
+      document.querySelectorAll('.studio-goal-btn').forEach(el => {
+        el.className = 'studio-goal-btn px-3.5 py-2 rounded-full bg-surface text-on-surface-muted border border-border-stone hover:bg-surface-tinted font-label text-body-medium';
+      });
+      btn.className = 'studio-goal-btn px-3.5 py-2 rounded-full bg-primary-soft text-on-primary-soft border border-primary font-label text-body-medium';
+      updateStudioPreview();
+    }
+
+    function updateStudioPrice(val) {
+      studioState.price = val;
+      document.getElementById('studio-price-val').textContent = '₹' + val;
+      updateStudioPreview();
+    }
+
+    function setStudioLang(lang) {
+      studioState.lang = lang;
+      ['en', 'hinglish', 'hi'].forEach(l => {
+        const el = document.getElementById('st-lang-' + l);
+        el.className = l === lang
+          ? 'px-3 py-1 rounded-sm bg-surface text-on-surface shadow-sm font-label text-mono-sm'
+          : 'px-3 py-1 rounded-sm text-on-surface-muted font-label text-mono-sm';
+      });
+      updateStudioPreview();
+    }
+
+    function setStudioTab(tab) {
+      studioState.tab = tab;
+      ['whatsapp', 'instagram', 'poster'].forEach(t => {
+        const el = document.getElementById('st-tab-' + t);
+        el.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+        el.className = t === tab
+          ? 'px-2 py-1.5 rounded-sm bg-primary-soft text-on-primary-soft font-label text-mono-sm'
+          : 'px-2 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-mono-sm';
+      });
+      updateStudioPreview();
+    }
+
+    function updateStudioPreview() {
+      const prod = document.getElementById('studio-product').value;
+      const price = studioState.price;
+      const langNames = { hinglish: 'Hinglish', en: 'English', hi: 'हिंदी' };
+      const tabNames = { whatsapp: 'WhatsApp', instagram: 'Instagram', poster: 'Poster Copy' };
+      document.getElementById('studio-preview-meta').textContent = `${tabNames[studioState.tab]} • ${langNames[studioState.lang]}`;
+
+      const bodyEl = document.getElementById('studio-preview-body');
+      if (studioState.tab === 'instagram') {
+        bodyEl.innerHTML = `<p class="font-semibold mb-2">Rainy Indiranagar evenings deserve ${prod} ☕</p><p class="text-on-surface-muted mb-3">Drop by 100 Feet Rd before 7 PM and grab yours for <strong class="text-primary-hover tabular-nums">₹${price}</strong>. Tag your coffee buddy below!</p><p class="font-mono text-mono-sm text-on-surface-muted">#IndiranagarCafes #BengaluruFoodie #MonsoonCombo</p>`;
+      } else if (studioState.tab === 'poster') {
+        bodyEl.innerHTML = `<div class="p-4 rounded-md bg-spotlight text-on-spotlight text-center"><p class="font-mono text-mono-sm text-marigold uppercase tracking-wider">Limited Evening Offer</p><p class="font-headline text-title-lg mt-1">${prod}</p><p class="font-kpi text-kpi-hero text-emerald mt-2 tabular-nums">₹${price}</p><p class="font-body text-mono-sm text-spotlight-muted mt-1">Brew &amp; Bake • Indiranagar • 4–7 PM</p></div>`;
+      } else if (studioState.lang === 'hi') {
+        bodyEl.innerHTML = `<p class="font-devanagari font-semibold mb-2">बारिश + गरमा-गरम कॉम्बो = परफेक्ट शाम! ☕</p><p class="font-devanagari text-on-surface-muted mb-3">आज शाम 7 बजे से पहले यह मैसेज दिखाएं और <strong class="text-on-surface">${prod}</strong> सिर्फ़ <strong class="text-primary-hover tabular-nums">₹${price}</strong> में पाएं।</p><p class="font-mono text-mono-sm text-on-emerald-soft">📍 100 Feet Rd, Indiranagar • Reply "COMBO"</p>`;
+      } else if (studioState.lang === 'en') {
+        bodyEl.innerHTML = `<p class="font-semibold mb-2">Rainy Evening Treat in Indiranagar ☕</p><p class="text-on-surface-muted mb-3">Show this WhatsApp message before 7 PM today for our <strong class="text-on-surface">${prod}</strong> at just <strong class="text-primary-hover tabular-nums">₹${price}</strong>.</p><p class="font-mono text-mono-sm text-on-emerald-soft">📍 100 Feet Rd, Indiranagar • Reply "COMBO" to reserve</p>`;
+      } else {
+        bodyEl.innerHTML = `<p class="font-semibold mb-2">Baarish + Filter Coffee = Perfect Evening! ☕</p><p class="text-on-surface-muted mb-3">Indiranagar mein kaam ke baad break chahiye? Show this WhatsApp message before 7 PM and enjoy our <strong class="text-on-surface">${prod}</strong> for just <strong class="text-primary-hover tabular-nums">₹${price}</strong>!</p><p class="font-mono text-mono-sm text-on-emerald-soft">📍 100 Feet Rd, Indiranagar • Reply "COMBO" to reserve</p>`;
+      }
+    }
+
+    function generateStudioKit() {
+      updateStudioPreview();
+      showToast('Generated fresh WhatsApp, Instagram & Poster kit');
+    }
+
+    function copyStudioText() {
+      const text = document.getElementById('studio-preview-body').innerText;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast('Copied promo copy to clipboard');
+    }
+
+    function regenerateHook() {
+      const hooks = [
+        'Baarish + Filter Coffee = Perfect Evening! ☕',
+        '4 PM slump? Indiranagar ka best ₹' + studioState.price + ' break yahan hai!',
+        'Skip the chain café—freshly brewed combo sirf ₹' + studioState.price + ' mein!'
+      ];
+      const p = document.querySelector('#studio-preview-body p');
+      if (p) p.textContent = hooks[Math.floor(Math.random() * hooks.length)];
+      showToast('Regenerated opening hook');
+    }
+
+    function targetSegment(seg) {
+      document.getElementById('studio-audience').value = seg;
+      updateStudioPreview();
+      document.getElementById('content-studio').scrollIntoView({ behavior: 'smooth' });
+      showToast('Content Studio targeted to ' + seg);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+
+
+</body></html>
