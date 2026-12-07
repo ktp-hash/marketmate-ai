@@ -19,11 +19,12 @@ import {
   Users,
 } from 'lucide-react';
 import { formatINR } from '../data/demoSeeds';
-import { Business, LanguageCode, OptimizationInsight, SimulationResult } from '../types';
+import { AuthSession, Business, LanguageCode, OptimizationInsight, SimulationResult } from '../types';
 
 interface CommandCenterProps {
   businesses: Business[];
   activeBusiness: Business;
+  session: AuthSession | null;
   language: LanguageCode;
   simulation: SimulationResult;
   visibleDaysCount: number;
@@ -35,6 +36,7 @@ interface CommandCenterProps {
   onSimulate: () => void;
   onApplyInsight: (insight: OptimizationInsight) => void;
   onPrefillOfferCopy: (product?: string, price?: number) => void;
+  onOpenAuth: (mode: 'login' | 'signup') => void;
 }
 
 interface CustomTooltipProps {
@@ -70,6 +72,7 @@ function ChartTooltip({ active, payload, label }: CustomTooltipProps) {
 export function CommandCenter({
   businesses,
   activeBusiness,
+  session,
   language,
   simulation,
   visibleDaysCount,
@@ -81,6 +84,7 @@ export function CommandCenter({
   onSimulate,
   onApplyInsight,
   onPrefillOfferCopy,
+  onOpenAuth,
 }: CommandCenterProps) {
   const [chartFilter, setChartFilter] = useState<'all' | 'wa' | 'ig'>('all');
 
@@ -156,17 +160,40 @@ export function CommandCenter({
           </div>
 
           {/* Bottom Rail Utility Card */}
-          <div className="p-3.5 rounded-md bg-surface-tinted border border-border-stone flex flex-col gap-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-label text-mono-sm text-on-surface font-semibold">Starter Free Plan</span>
-              <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">7/10 AI</span>
+          <div className="flex flex-col gap-3">
+            {session ? (
+              <div className="p-3 rounded-md bg-spotlight text-on-spotlight border border-spotlight-border flex flex-col gap-1">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-marigold">Signed In</span>
+                <span className="font-title text-mono-sm font-semibold truncate">{session.user.fullName}</span>
+                <span className="font-mono text-[11px] text-spotlight-muted truncate">
+                  {session.user.email || (session.user.phone ? `+91 ${session.user.phone}` : 'Demo Account')}
+                </span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenAuth('login')}
+                className="p-3 rounded-md bg-primary-soft hover:bg-primary/15 border border-primary/40 text-left flex flex-col gap-0.5 transition-colors"
+              >
+                <span className="font-label text-mono-sm font-semibold text-on-primary-soft">Sign In / Save Shop</span>
+                <span className="font-body text-[11px] text-on-surface-muted">Sync campaigns &amp; custom offers →</span>
+              </button>
+            )}
+
+            <div className="p-3.5 rounded-md bg-surface-tinted border border-border-stone flex flex-col gap-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-label text-mono-sm text-on-surface font-semibold">
+                  {session?.user.plan || 'Starter Free'}
+                </span>
+                <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums">7/10 AI</span>
+              </div>
+              <div className="w-full h-1.5 rounded-full bg-border-stone overflow-hidden">
+                <div className="h-full w-[70%] rounded-full bg-primary" />
+              </div>
+              <a href="#pricing" className="font-label text-mono-sm text-primary-hover hover:underline">
+                Upgrade to Growth ₹299/mo →
+              </a>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-border-stone overflow-hidden">
-              <div className="h-full w-[70%] rounded-full bg-primary" />
-            </div>
-            <a href="#pricing" className="font-label text-mono-sm text-primary-hover hover:underline">
-              Upgrade to Growth ₹299/mo →
-            </a>
           </div>
         </aside>
 

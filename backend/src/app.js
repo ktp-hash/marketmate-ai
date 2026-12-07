@@ -396,4 +396,44 @@ async function handleOptimize(req, res) {
 app.post('/api/optimize', handleOptimize);
 app.post('/api/campaigns/:id/optimize', handleOptimize);
 
+// Auth Session Endpoints (stores SHA-256 hashed credentials only)
+app.post('/api/auth/register', (req, res) => {
+  const { id, fullName, email, phone, passwordHash, businessId } = req.body || {};
+  if (!fullName || !passwordHash) {
+    return res.status(400).json({ error: 'Missing required registration fields' });
+  }
+  const store = loadStore();
+  store.users = store.users || [];
+  store.users.push({
+    id: id || `usr_${Date.now()}`,
+    fullName,
+    email: email || null,
+    phone: phone || null,
+    passwordHash,
+    businessId: businessId || 'biz_cafe',
+    createdAt: new Date().toISOString(),
+  });
+  saveStore();
+  res.status(201).json({ ok: true });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const { identifier, passwordHash } = req.body || {};
+  const store = loadStore();
+  const users = store.users || [];
+  const found = users.find(
+    (u) =>
+      ((u.email && u.email === String(identifier).toLowerCase()) || (u.phone && u.phone === identifier)) &&
+      u.passwordHash === passwordHash
+  );
+  if (!found) {
+    return res.status(200).json({ ok: true, synced: false });
+  }
+  res.json({
+    ok: true,
+    synced: true,
+    user: { id: found.id, fullName: found.fullName, email: found.email, phone: found.phone, businessId: found.businessId },
+  });
+});
+
 export default app;

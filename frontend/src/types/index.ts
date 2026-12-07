@@ -1,6 +1,26 @@
 export type LanguageCode = 'en' | 'hinglish' | 'hi';
 export type AiMode = 'gemini' | 'fallback';
 
+export type AuthProviderType = 'email' | 'otp' | 'google' | 'demo';
+
+export interface AuthUser {
+  id: string;
+  fullName: string;
+  email?: string;
+  phone?: string;
+  plan: string;
+  provider: AuthProviderType;
+  businessId: string;
+  createdAt: string;
+  lastLoginAt: string;
+}
+
+export interface AuthSession {
+  user: AuthUser;
+  rememberMe: boolean;
+  expiresAt: number;
+}
+
 export interface Product {
   id: string;
   business_id: string;

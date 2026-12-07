@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
+import { AccountSettingsModal } from './components/AccountSettingsModal';
+import { AuthModal } from './components/AuthModal';
 import { CommandCenter } from './components/CommandCenter';
 import { ContentStudio } from './components/ContentStudio';
 import { HeroSection } from './components/HeroSection';
@@ -10,7 +12,17 @@ import { SegmentsFestivals } from './components/SegmentsFestivals';
 import { Toast } from './components/Toast';
 import { api } from './services/api';
 import {
+  buildLocalCustomBusiness,
+  clearSession,
+  getAccountBusinessSnapshot,
+  getStoredSession,
+  registerShopAccount,
+  saveAccountBusinessSnapshot,
+  signInWithDemoCafe,
+} from './services/authService';
+import {
   AiMode,
+  AuthSession,
   Business,
   CustomerSegment,
   FestivalMoment,
@@ -173,6 +185,16 @@ const INITIAL_INSIGHTS: OptimizationInsight[] = [
 ];
 
 export default function App() {
+  const [session, setSession] = useState<AuthSession | null>(() => getStoredSession());
+  const [authModalOpen, setAuthModalOpen] = useState<boolean>(() => {
+    const p = window.location.pathname;
+    return p === '/login' || p === '/signup';
+  });
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'signup'>(() =>
+    window.location.pathname === '/signup' ? 'signup' : 'login'
+  );
+  const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
+
   const [businesses, setBusinesses] = useState<Business[]>([INITIAL_BUSINESS]);
   const [activeBusinessId, setActiveBusinessId] = useState<string>(INITIAL_BUSINESS.id);
   const [language, setLanguage] = useState<LanguageCode>('hinglish');
@@ -201,7 +223,41 @@ export default function App() {
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 3000);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 3200);
+  }, []);
+
+  // Sync /login & /signup browser history
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      if (p === '/login') {
+        setAuthModalMode('login');
+        setAuthModalOpen(true);
+      } else if (p === '/signup') {
+        setAuthModalMode('signup');
+        setAuthModalOpen(true);
+      } else {
+        setAuthModalOpen(false);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openAuthModal = useCallback((mode: 'login' | 'signup') => {
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+    const targetPath = mode === 'signup' ? '/signup' : '/login';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ auth: mode }, '', targetPath);
+    }
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setAuthModalOpen(false);
+    if (window.location.pathname === '/login' || window.location.pathname === '/signup') {
+      window.history.pushState({}, '', '/');
+    }
   }, []);
 
   const activeBusiness = businesses.find((b) => b.id === activeBusinessId) || businesses[0];
@@ -221,7 +277,7 @@ export default function App() {
         setGeneratedKit(kit);
         setAiMode(kit.aiMode);
       } catch {
-        // Keep current kit if offline
+        // Keep existing kit if offline
       } finally {
         setIsGeneratingKit(false);
       }
@@ -262,7 +318,27 @@ export default function App() {
     []
   );
 
-  // Initial hydrate from backend
+  const switchBusiness = useCallback(
+    async (biz: Business, overrideLang?: LanguageCode) => {
+      const targetLang = overrideLang || language;
+      setActiveBusinessId(biz.id);
+      setAppliedOptimizations(biz.activeCampaign?.applied_optimizations || []);
+      const firstProd = biz.products[0]?.name || 'Signature Combo';
+      const firstPrice = biz.products[0]?.price_inr || 199;
+      const firstSeg = biz.segments[0]?.name || 'Local Regulars';
+      setSelectedProduct(firstProd);
+      setOfferPrice(firstPrice);
+      setSelectedSegment(firstSeg);
+
+      await Promise.all([
+        refreshContentKit(biz.id, firstProd, selectedGoal, firstSeg, firstPrice, targetLang),
+        runSimulationAndCoach(biz.id, firstPrice, biz.activeCampaign?.applied_optimizations || [], false),
+      ]);
+    },
+    [language, refreshContentKit, runSimulationAndCoach, selectedGoal]
+  );
+
+  // Initial hydrate from backend + restore saved custom user shop if signed in
   useEffect(() => {
     (async () => {
       try {
@@ -272,45 +348,45 @@ export default function App() {
           api.getFestivals(),
         ]);
         setAiMode(health.aiMode);
-        if (bizRes.businesses.length > 0) {
-          setBusinesses(bizRes.businesses);
-          const first = bizRes.businesses[0];
-          setActiveBusinessId(first.id);
-          setSelectedProduct(first.products[0]?.name || '');
-          setSelectedSegment(first.segments[0]?.name || '');
-          setOfferPrice(first.products[0]?.price_inr || 199);
-          refreshContentKit(
-            first.id,
-            first.products[0]?.name || 'Signature Combo',
-            'Boost Footfall',
-            first.segments[0]?.name || 'Local Regulars',
-            first.products[0]?.price_inr || 199,
-            'hinglish'
-          );
-          runSimulationAndCoach(first.id, first.products[0]?.price_inr || 199, [], false);
-        }
         setFestivals(festRes.festivals);
+
+        const storedSession = getStoredSession();
+        const savedSnapshot = storedSession
+          ? getAccountBusinessSnapshot(storedSession.user.businessId)
+          : null;
+
+        const mergedList = [...bizRes.businesses];
+        if (savedSnapshot && !mergedList.some((b) => b.id === savedSnapshot.id)) {
+          mergedList.push(savedSnapshot);
+        }
+
+        if (mergedList.length > 0) {
+          setBusinesses(mergedList);
+          const preferred =
+            (storedSession && mergedList.find((b) => b.id === storedSession.user.businessId)) ||
+            mergedList[0];
+          const preferredLang = preferred.language || 'hinglish';
+          setLanguage(preferredLang);
+          setActiveBusinessId(preferred.id);
+          setSelectedProduct(preferred.products[0]?.name || '');
+          setSelectedSegment(preferred.segments[0]?.name || '');
+          setOfferPrice(preferred.products[0]?.price_inr || 199);
+
+          refreshContentKit(
+            preferred.id,
+            preferred.products[0]?.name || 'Signature Combo',
+            'Boost Footfall',
+            preferred.segments[0]?.name || 'Local Regulars',
+            preferred.products[0]?.price_inr || 199,
+            preferredLang
+          );
+          runSimulationAndCoach(preferred.id, preferred.products[0]?.price_inr || 199, [], false);
+        }
       } catch {
         // Fallback if backend isn't reachable
       }
     })();
   }, [refreshContentKit, runSimulationAndCoach]);
-
-  const switchBusiness = async (biz: Business) => {
-    setActiveBusinessId(biz.id);
-    setAppliedOptimizations(biz.activeCampaign?.applied_optimizations || []);
-    const firstProd = biz.products[0]?.name || 'Signature Combo';
-    const firstPrice = biz.products[0]?.price_inr || 199;
-    const firstSeg = biz.segments[0]?.name || 'Local Regulars';
-    setSelectedProduct(firstProd);
-    setOfferPrice(firstPrice);
-    setSelectedSegment(firstSeg);
-
-    await Promise.all([
-      refreshContentKit(biz.id, firstProd, selectedGoal, firstSeg, firstPrice, language),
-      runSimulationAndCoach(biz.id, firstPrice, biz.activeCampaign?.applied_optimizations || [], false),
-    ]);
-  };
 
   const handleSelectDemoBusiness = async (key: 'cafe' | 'boutique' | 'baker') => {
     try {
@@ -328,8 +404,99 @@ export default function App() {
   };
 
   const handleLaunchCafeDemo = async () => {
+    const demoSession = signInWithDemoCafe();
+    setSession(demoSession);
     await handleSelectDemoBusiness('cafe');
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleAuthSuccess = async ({
+    session: newSession,
+    businessSnapshot,
+    welcomeToast,
+  }: {
+    session: AuthSession;
+    businessSnapshot?: Business;
+    welcomeToast: string;
+  }) => {
+    setSession(newSession);
+    closeAuthModal();
+
+    if (businessSnapshot) {
+      setBusinesses((prev) => {
+        const exists = prev.some((b) => b.id === businessSnapshot.id);
+        return exists
+          ? prev.map((b) => (b.id === businessSnapshot.id ? businessSnapshot : b))
+          : [...prev, businessSnapshot];
+      });
+      setLanguage(businessSnapshot.language || 'hinglish');
+      await switchBusiness(businessSnapshot, businessSnapshot.language || 'hinglish');
+    } else {
+      const target = businesses.find((b) => b.id === newSession.user.businessId) || businesses[0];
+      if (target) await switchBusiness(target);
+    }
+
+    confetti({ particleCount: 45, spread: 55, origin: { y: 0.7 } });
+    showToast(welcomeToast);
+    document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleRegisterShop = async (params: {
+    fullName: string;
+    contact: string;
+    password: string;
+    businessName: string;
+    category: string;
+    cityLocality: string;
+    language: LanguageCode;
+  }) => {
+    const parts = params.cityLocality.split(',').map((s) => s.trim()).filter(Boolean);
+    const locality = parts[0] || params.cityLocality;
+    const city = parts[1] || parts[0] || 'Bengaluru';
+
+    let createdBusiness: Business;
+    try {
+      const res = await api.createBusiness({
+        name: params.businessName,
+        category: params.category,
+        city,
+        locality,
+        vibe: 'Cozy & Hip',
+        language: params.language,
+      });
+      createdBusiness = res.business;
+    } catch {
+      createdBusiness = buildLocalCustomBusiness({
+        name: params.businessName,
+        category: params.category,
+        city,
+        locality,
+        language: params.language,
+      });
+    }
+
+    const newSession = await registerShopAccount({
+      fullName: params.fullName,
+      contact: params.contact,
+      password: params.password,
+      business: createdBusiness,
+    });
+
+    setSession(newSession);
+    setBusinesses((prev) => [...prev, createdBusiness]);
+    setLanguage(params.language);
+    closeAuthModal();
+    await switchBusiness(createdBusiness, params.language);
+
+    confetti({ particleCount: 60, spread: 65, origin: { y: 0.7 } });
+    showToast(`Welcome ${params.fullName}! ${createdBusiness.name} workspace is live.`);
+    document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleSignOut = () => {
+    clearSession();
+    setSession(null);
+    showToast('Signed out cleanly. Your saved shop stays safe for next login.');
   };
 
   const handleChangeLanguage = async (lang: LanguageCode) => {
@@ -419,8 +586,21 @@ export default function App() {
     heroProductName: string;
     heroProductPrice: number;
   }) => {
-    const { business } = await api.createBusiness(payload);
+    let business: Business;
+    try {
+      const res = await api.createBusiness(payload);
+      business = res.business;
+    } catch {
+      business = buildLocalCustomBusiness({
+        name: payload.name,
+        category: payload.category,
+        city: payload.city,
+        locality: payload.locality,
+        language: payload.language,
+      });
+    }
     setBusinesses((prev) => [...prev, business]);
+    if (session) saveAccountBusinessSnapshot(business, session.user.id);
     await switchBusiness(business);
     document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth' });
     confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
@@ -436,7 +616,12 @@ export default function App() {
   }) => {
     const { product } = await api.addProduct(activeBusiness.id, payload);
     setBusinesses((prev) =>
-      prev.map((b) => (b.id === activeBusiness.id ? { ...b, products: [...b.products, product] } : b))
+      prev.map((b) => {
+        if (b.id !== activeBusiness.id) return b;
+        const updated = { ...b, products: [...b.products, product] };
+        if (session) saveAccountBusinessSnapshot(updated, session.user.id);
+        return updated;
+      })
     );
     showToast(`Added ${product.name} (₹${product.price_inr})`);
   };
@@ -444,9 +629,12 @@ export default function App() {
   const handleDeleteProduct = async (productId: string) => {
     await api.deleteProduct(productId);
     setBusinesses((prev) =>
-      prev.map((b) =>
-        b.id === activeBusiness.id ? { ...b, products: b.products.filter((p) => p.id !== productId) } : b
-      )
+      prev.map((b) => {
+        if (b.id !== activeBusiness.id) return b;
+        const updated = { ...b, products: b.products.filter((p) => p.id !== productId) };
+        if (session) saveAccountBusinessSnapshot(updated, session.user.id);
+        return updated;
+      })
     );
     showToast('Removed product');
   };
@@ -471,7 +659,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar aiMode={aiMode} onLaunchDemo={handleLaunchCafeDemo} />
+      <Navbar
+        aiMode={aiMode}
+        session={session}
+        activeBusiness={activeBusiness}
+        onLaunchDemo={handleLaunchCafeDemo}
+        onOpenAuth={openAuthModal}
+        onOpenAccountSettings={() => setAccountSettingsOpen(true)}
+        onSwitchDemoShop={handleSelectDemoBusiness}
+        onSignOut={handleSignOut}
+      />
 
       <main id="top" className="flex-1">
         <HeroSection
@@ -485,6 +682,7 @@ export default function App() {
         <CommandCenter
           businesses={businesses}
           activeBusiness={activeBusiness}
+          session={session}
           language={language}
           simulation={simulation}
           visibleDaysCount={visibleDaysCount}
@@ -499,6 +697,7 @@ export default function App() {
           onSimulate={handleSimulate}
           onApplyInsight={handleApplyInsight}
           onPrefillOfferCopy={handlePrefillOfferCopy}
+          onOpenAuth={openAuthModal}
         />
 
         <ContentStudio
@@ -556,6 +755,23 @@ export default function App() {
 
       <MobileNav />
       <Toast message={toastMsg} />
+
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authModalMode}
+        onClose={closeAuthModal}
+        onAuthSuccess={handleAuthSuccess}
+        onRegisterShop={handleRegisterShop}
+        onToast={showToast}
+      />
+
+      <AccountSettingsModal
+        isOpen={accountSettingsOpen}
+        session={session}
+        activeShopName={activeBusiness.name}
+        onClose={() => setAccountSettingsOpen(false)}
+        onToast={showToast}
+      />
     </div>
   );
 }
