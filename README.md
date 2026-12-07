@@ -2,7 +2,7 @@
 
 > *"Every other tool gives you a blank canvas. MarketMate gives you a result: the content, the audience, the offer, and then it tells you what to change next, in Hinglish, in rupees."*
 
-**Live Demo:** _Deploying to Vercel..._
+**Live Demo:** [https://marketmate-ai-chi.vercel.app](https://marketmate-ai-chi.vercel.app)
 
 MarketMate AI is an AI marketing co-pilot built for 60M+ Indian MSMEs (cafés, ethnic boutiques, home bakers, kirana stores). Enter your shop and products once—get localized **WhatsApp broadcasts**, **Instagram captions**, **20-second Reel scripts**, **hyper-local customer personas**, **90-day Indian festival campaigns**, **INR margin guardrails**, and a **closed-loop AI Optimization Coach**.
 
