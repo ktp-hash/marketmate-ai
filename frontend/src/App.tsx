@@ -263,11 +263,30 @@ export default function App() {
   const activeBusiness = businesses.find((b) => b.id === activeBusinessId) || businesses[0];
 
   const refreshContentKit = useCallback(
-    async (bizId: string, prod: string, goal: string, seg: string, price: number, lang: LanguageCode) => {
+    async (
+      bizId: string,
+      prod: string,
+      goal: string,
+      seg: string,
+      price: number,
+      lang: LanguageCode,
+      bizOverride?: Business
+    ) => {
       setIsGeneratingKit(true);
+      const ctx = bizOverride || businesses.find((b) => b.id === bizId) || activeBusiness;
       try {
         const kit = await api.generateContent({
           businessId: bizId,
+          businessContext: {
+            id: ctx.id,
+            key: ctx.key,
+            name: ctx.name,
+            category: ctx.category,
+            city: ctx.city,
+            locality: ctx.locality,
+            address_hint: ctx.address_hint,
+            vibe: ctx.vibe,
+          },
           product: prod,
           goal,
           segment: seg,
@@ -282,14 +301,30 @@ export default function App() {
         setIsGeneratingKit(false);
       }
     },
-    []
+    [activeBusiness, businesses]
   );
 
   const runSimulationAndCoach = useCallback(
-    async (bizId: string, price: number, appliedOpts: string[], animateDays = false) => {
+    async (
+      bizId: string,
+      price: number,
+      appliedOpts: string[],
+      animateDays = false,
+      bizOverride?: Business
+    ): Promise<SimulationResult | null> => {
+      const ctx = bizOverride || businesses.find((b) => b.id === bizId) || activeBusiness;
+      const businessContext = {
+        id: ctx.id,
+        key: ctx.key,
+        name: ctx.name,
+        category: ctx.category,
+        city: ctx.city,
+        locality: ctx.locality,
+      };
       try {
         const sim = await api.simulateAnalytics({
           businessId: bizId,
+          businessContext,
           offerPrice: price,
           appliedOptimizations: appliedOpts,
         });
@@ -308,14 +343,16 @@ export default function App() {
         }
 
         setSimulation(sim);
-        const optRes = await api.optimizeCampaign({ businessId: bizId, metrics: sim });
+        const optRes = await api.optimizeCampaign({ businessId: bizId, businessContext, metrics: sim });
         setInsights(optRes.insights);
         setAiMode(optRes.aiMode);
+        return sim;
       } catch {
         setIsSimulating(false);
+        return null;
       }
     },
-    []
+    [activeBusiness, businesses]
   );
 
   const switchBusiness = useCallback(
@@ -331,8 +368,8 @@ export default function App() {
       setSelectedSegment(firstSeg);
 
       await Promise.all([
-        refreshContentKit(biz.id, firstProd, selectedGoal, firstSeg, firstPrice, targetLang),
-        runSimulationAndCoach(biz.id, firstPrice, biz.activeCampaign?.applied_optimizations || [], false),
+        refreshContentKit(biz.id, firstProd, selectedGoal, firstSeg, firstPrice, targetLang, biz),
+        runSimulationAndCoach(biz.id, firstPrice, biz.activeCampaign?.applied_optimizations || [], false, biz),
       ]);
     },
     [language, refreshContentKit, runSimulationAndCoach, selectedGoal]
@@ -507,8 +544,8 @@ export default function App() {
   };
 
   const handleSimulate = async () => {
-    await runSimulationAndCoach(activeBusiness.id, offerPrice, appliedOptimizations, true);
-    showToast(`7-Day Campaign Simulation complete: ${simulation.kpis.revenue_formatted} Est. ROI`);
+    const sim = await runSimulationAndCoach(activeBusiness.id, offerPrice, appliedOptimizations, true);
+    showToast(`7-Day Campaign Simulation complete: ${(sim || simulation).kpis.revenue_formatted} Est. ROI`);
   };
 
   const handleApplyInsight = async (insight: OptimizationInsight) => {
@@ -614,7 +651,18 @@ export default function App() {
     description: string;
     is_hero: boolean;
   }) => {
-    const { product } = await api.addProduct(activeBusiness.id, payload);
+    let product = {
+      id: `prod_${Date.now()}`,
+      business_id: activeBusiness.id,
+      ...payload,
+      original_price_inr: Math.round(payload.price_inr * 1.25),
+    };
+    try {
+      const res = await api.addProduct(activeBusiness.id, payload);
+      product = res.product;
+    } catch {
+      // Keep local product fallback
+    }
     setBusinesses((prev) =>
       prev.map((b) => {
         if (b.id !== activeBusiness.id) return b;
@@ -627,7 +675,11 @@ export default function App() {
   };
 
   const handleDeleteProduct = async (productId: string) => {
-    await api.deleteProduct(productId);
+    try {
+      await api.deleteProduct(productId);
+    } catch {
+      // Ignore 404 on stateless serverless instance
+    }
     setBusinesses((prev) =>
       prev.map((b) => {
         if (b.id !== activeBusiness.id) return b;

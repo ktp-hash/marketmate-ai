@@ -72,6 +72,7 @@ export const api = {
 
   generateContent: (payload: {
     businessId: string;
+    businessContext?: Partial<Business>;
     product: string;
     goal: string;
     segment: string;
@@ -110,6 +111,7 @@ export const api = {
 
   simulateAnalytics: (payload: {
     businessId: string;
+    businessContext?: Partial<Business>;
     offerPrice: number;
     appliedOptimizations: string[];
   }) =>
@@ -118,7 +120,11 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  optimizeCampaign: (payload: { businessId: string; metrics: SimulationResult }) =>
+  optimizeCampaign: (payload: {
+    businessId: string;
+    businessContext?: Partial<Business>;
+    metrics: SimulationResult;
+  }) =>
     request<{ aiMode: AiMode; summary: string; insights: OptimizationInsight[] }>('/optimize', {
       method: 'POST',
       body: JSON.stringify(payload),

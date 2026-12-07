@@ -66,7 +66,7 @@ export function Navbar({
               <path d="M2 12l10 5 10-5" />
             </svg>
           </span>
-          <span className="font-headline text-title-lg text-on-surface tracking-tight">MarketMate AI</span>
+          <span className="font-headline text-[15px] sm:text-title-lg text-on-surface tracking-tight">MarketMate AI</span>
         </a>
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">

@@ -213,6 +213,18 @@ app.delete('/api/products/:id', (req, res) => {
 // AI Content Studio Generator
 const contentReqSchema = z.object({
   businessId: z.string().optional(),
+  businessContext: z
+    .object({
+      id: z.string().optional(),
+      key: z.string().optional(),
+      name: z.string().optional(),
+      category: z.string().optional(),
+      city: z.string().optional(),
+      locality: z.string().optional(),
+      address_hint: z.string().optional(),
+      vibe: z.string().optional(),
+    })
+    .optional(),
   product: z.string().min(2),
   goal: z.string().default('Boost Footfall'),
   segment: z.string().default('Tech Park Office Crowd (2km)'),
@@ -224,7 +236,10 @@ async function handleGenerateContent(req, res) {
   const parsed = contentReqSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid content request', details: parsed.error.flatten() });
   const store = loadStore();
-  const business = store.businesses.find((b) => b.id === parsed.data.businessId) || store.businesses[0];
+  const business =
+    store.businesses.find((b) => b.id === parsed.data.businessId) ||
+    (parsed.data.businessContext?.name ? parsed.data.businessContext : null) ||
+    store.businesses[0];
   const matchedProd = store.products.find((p) => p.business_id === business.id && p.name === parsed.data.product);
 
   const result = await generateContentKit({
@@ -362,8 +377,11 @@ app.patch('/api/campaigns/:id/plan', (req, res) => {
 // Simulated 7-Day Analytics Engine
 function handleSimulateAnalytics(req, res) {
   const store = loadStore();
-  const { businessId, offerPrice = 199, appliedOptimizations = [] } = req.body || {};
-  const business = store.businesses.find((b) => b.id === businessId) || store.businesses[0];
+  const { businessId, businessContext, offerPrice = 199, appliedOptimizations = [] } = req.body || {};
+  const business =
+    store.businesses.find((b) => b.id === businessId) ||
+    (businessContext?.name ? businessContext : null) ||
+    store.businesses[0];
   const result = simulateSevenDayCampaign({ business, offerPrice, appliedOptimizations });
   store.simulationsByCampaign[business.id] = result;
   saveStore();
@@ -386,8 +404,11 @@ app.post('/api/campaigns/:id/simulate', (req, res) => {
 // Closed-Loop AI Optimization Coach
 async function handleOptimize(req, res) {
   const store = loadStore();
-  const { businessId, metrics } = req.body || {};
-  const business = store.businesses.find((b) => b.id === businessId) || store.businesses[0];
+  const { businessId, businessContext, metrics } = req.body || {};
+  const business =
+    store.businesses.find((b) => b.id === businessId) ||
+    (businessContext?.name ? businessContext : null) ||
+    store.businesses[0];
   const effectiveMetrics = metrics || store.simulationsByCampaign[business.id] || simulateSevenDayCampaign({ business });
   const result = await generateOptimizationInsights({ business, metrics: effectiveMetrics });
   res.json(result);

@@ -375,7 +375,7 @@ export function AuthModal({
       role="dialog"
       aria-modal="true"
       aria-label="MarketMate AI Authentication"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-spotlight/75 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 bg-spotlight/75 backdrop-blur-sm overflow-y-auto"
     >
       <div className="relative w-full max-w-5xl bg-surface border border-border-stone rounded-xl overflow-hidden shadow-2xl grid grid-cols-12 my-auto">
         {/* Close Button */}
@@ -721,28 +721,30 @@ export function AuthModal({
                     <label htmlFor="otp-phone" className="block font-label text-mono-sm text-on-surface mb-1.5">
                       Indian Mobile Number
                     </label>
-                    <div className="flex items-stretch gap-2">
-                      <span className="inline-flex items-center px-3 rounded-md border border-border-stone bg-surface-tinted font-mono text-mono-md text-on-surface font-semibold">
-                        +91
-                      </span>
-                      <input
-                        id="otp-phone"
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        placeholder="98450 12345"
-                        value={otpPhone}
-                        onChange={(e) => {
-                          setOtpPhone(e.target.value.replace(/\D/g, '').slice(0, 10));
-                          setOtpError(null);
-                        }}
-                        className="flex-1 rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2.5 font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:outline-none"
-                      />
+                    <div className="flex flex-col sm:flex-row items-stretch gap-2">
+                      <div className="flex items-stretch gap-2 flex-1 min-w-0">
+                        <span className="inline-flex items-center px-3 rounded-md border border-border-stone bg-surface-tinted font-mono text-mono-md text-on-surface font-semibold shrink-0">
+                          +91
+                        </span>
+                        <input
+                          id="otp-phone"
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder="98450 12345"
+                          value={otpPhone}
+                          onChange={(e) => {
+                            setOtpPhone(e.target.value.replace(/\D/g, '').slice(0, 10));
+                            setOtpError(null);
+                          }}
+                          className="flex-1 min-w-0 rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2.5 font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:outline-none"
+                        />
+                      </div>
                       <button
                         type="button"
                         onClick={handleSendOtp}
                         disabled={otpCountdown > 0}
-                        className="px-3.5 py-2 rounded-md bg-surface-tinted hover:bg-border-stone border border-border-stone font-label text-mono-sm text-on-surface disabled:opacity-50 shrink-0"
+                        className="px-3.5 py-2.5 rounded-md bg-surface-tinted hover:bg-border-stone border border-border-stone font-label text-mono-sm text-on-surface disabled:opacity-50 shrink-0"
                       >
                         {otpSent ? (otpCountdown > 0 ? `Resend in ${otpCountdown}s` : 'Resend OTP') : 'Send 6-Digit OTP'}
                       </button>
