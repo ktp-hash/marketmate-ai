@@ -14,6 +14,9 @@ function seededRandom(seedStr) {
   };
 }
 
+/**
+ * Simulates a 7-day (Mon-Sun) multi-channel campaign comparing WhatsApp vs. Instagram ROI.
+ */
 export function simulateSevenDayCampaign({ business, offerPrice = 199, appliedOptimizations = [] }) {
   const key = business?.key || business?.id || 'custom';
   const rand = seededRandom(`${key}_${offerPrice}_${appliedOptimizations.join(',')}`);
@@ -124,6 +127,9 @@ export function simulateSevenDayCampaign({ business, offerPrice = 199, appliedOp
   };
 }
 
+/**
+ * Generates quantified AI Optimization Coach recommendations from 7-day campaign metrics.
+ */
 export function buildDeterministicOptimizations({ business, metrics }) {
   const key = business?.key || 'cafe';
   const prod =

@@ -21,6 +21,9 @@ interface StoredAccount {
 
 const pendingOtps = new Map<string, { code: string; expiresAt: number }>();
 
+/**
+ * Hashes a user password with SHA-256 via Web Crypto API using a salted identifier.
+ */
 export async function hashPassword(password: string, salt: string): Promise<string> {
   const input = `marketmate::${salt.toLowerCase().trim()}::${password}`;
   if (typeof window !== 'undefined' && window.crypto?.subtle) {
@@ -118,6 +121,9 @@ export function saveAccountBusinessSnapshot(business: Business, userId?: string)
   }
 }
 
+/**
+ * Evaluates password strength across 4 criteria (length, number, symbol, case).
+ */
 export function evaluatePasswordStrength(password: string): {
   score: 0 | 1 | 2 | 3 | 4;
   label: 'Empty' | 'Weak' | 'Fair' | 'Good' | 'Strong';
@@ -175,6 +181,9 @@ export function isValidIndianPhone(val: string): boolean {
   return /^[6-9]\d{9}$/.test(digits);
 }
 
+/**
+ * Authenticates a shop owner using email or +91 mobile number and SHA-256 password hash.
+ */
 export async function signInWithEmail(
   identifierInput: string,
   password: string,
@@ -233,6 +242,9 @@ export async function signInWithEmail(
   };
 }
 
+/**
+ * Generates and stores a short-lived 6-digit simulated OTP for Indian +91 mobile login.
+ */
 export function sendSimulatedOtp(phone10Digits: string): { otp: string; formattedPhone: string } {
   const digits = normalizeIndianPhone(phone10Digits);
   if (!isValidIndianPhone(digits)) {
@@ -243,6 +255,9 @@ export function sendSimulatedOtp(phone10Digits: string): { otp: string; formatte
   return { otp, formattedPhone: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` };
 }
 
+/**
+ * Verifies a 6-digit +91 OTP and creates or restores the owner's active session.
+ */
 export async function verifySimulatedOtp(
   phone10Digits: string,
   code: string
@@ -447,6 +462,9 @@ export function buildLocalCustomBusiness(params: {
   };
 }
 
+/**
+ * Registers a new shop account with SHA-256 hashed credentials and persists its business snapshot.
+ */
 export async function registerShopAccount(params: {
   fullName: string;
   contact: string;
