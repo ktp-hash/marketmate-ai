@@ -121,28 +121,50 @@ export function AccountSettingsModal({
             </p>
           ) : (
             <>
-              <input
-                type="password"
-                placeholder="Current password"
-                value={currentPwd}
-                onChange={(e) => setCurrentPwd(e.target.value)}
-                className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
-              />
-              <input
-                type="password"
-                placeholder="New password (8+ chars)"
-                value={newPwd}
-                onChange={(e) => setNewPwd(e.target.value)}
-                className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
-              />
-              <input
-                type="password"
-                placeholder="Confirm new password"
-                value={confirmPwd}
-                onChange={(e) => setConfirmPwd(e.target.value)}
-                className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
-              />
-              {error && <p className="font-body text-mono-sm text-primary-hover">{error}</p>}
+              <div>
+                <label htmlFor="acct-current-pwd" className="block font-label text-mono-sm text-on-surface-muted mb-1">
+                  Current Password
+                </label>
+                <input
+                  id="acct-current-pwd"
+                  type="password"
+                  placeholder="Current password"
+                  value={currentPwd}
+                  onChange={(e) => setCurrentPwd(e.target.value)}
+                  className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
+                />
+              </div>
+              <div>
+                <label htmlFor="acct-new-pwd" className="block font-label text-mono-sm text-on-surface-muted mb-1">
+                  New Password
+                </label>
+                <input
+                  id="acct-new-pwd"
+                  type="password"
+                  placeholder="New password (8+ chars)"
+                  value={newPwd}
+                  onChange={(e) => setNewPwd(e.target.value)}
+                  className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
+                />
+              </div>
+              <div>
+                <label htmlFor="acct-confirm-pwd" className="block font-label text-mono-sm text-on-surface-muted mb-1">
+                  Confirm New Password
+                </label>
+                <input
+                  id="acct-confirm-pwd"
+                  type="password"
+                  placeholder="Confirm new password"
+                  value={confirmPwd}
+                  onChange={(e) => setConfirmPwd(e.target.value)}
+                  className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
+                />
+              </div>
+              {error && (
+                <p role="alert" className="font-body text-mono-sm text-primary-hover">
+                  {error}
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={isSaving}

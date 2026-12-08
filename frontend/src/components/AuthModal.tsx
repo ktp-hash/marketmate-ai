@@ -30,6 +30,7 @@ import {
   verifySimulatedOtp,
 } from '../services/authService';
 import { AuthSession, Business, LanguageCode } from '../types';
+import { sanitizeIdentifier, sanitizeText } from '../utils/sanitize';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -355,12 +356,12 @@ export function AuthModal({
     setIsSubmitting(true);
     try {
       await onRegisterShop({
-        fullName: fullName.trim(),
-        contact: contact.trim(),
+        fullName: sanitizeText(fullName, 80),
+        contact: sanitizeIdentifier(contact, 100),
         password: signupPassword,
-        businessName: shopName.trim(),
+        businessName: sanitizeText(shopName, 80),
         category: shopCategory,
-        cityLocality: cityLocality.trim(),
+        cityLocality: sanitizeText(cityLocality, 80),
         language: shopLanguage,
       });
     } catch (err) {
@@ -572,7 +573,11 @@ export function AuthModal({
                         onChange={(e) => setResetIdentifier(e.target.value)}
                         className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2.5 font-body text-body-md text-on-surface"
                       />
-                      {resetError && <p className="font-body text-mono-sm text-primary-hover">{resetError}</p>}
+                      {resetError && (
+                        <p role="alert" className="font-body text-mono-sm text-primary-hover">
+                          {resetError}
+                        </p>
+                      )}
                       <button
                         type="submit"
                         className="w-full py-2.5 rounded-md bg-primary-hover text-surface hover:bg-primary hover:text-on-primary border-2 border-on-canvas shadow-[3px_3px_0px_#18181B] font-label text-label-lg"
@@ -585,21 +590,37 @@ export function AuthModal({
                       <p className="font-body text-mono-sm text-on-emerald-soft bg-emerald-soft px-3 py-2 rounded-sm">
                         Reset code generated! Enter the 6-digit code from the notification and your new password.
                       </p>
-                      <input
-                        type="text"
-                        placeholder="6-digit reset code"
-                        value={resetCodeInput}
-                        onChange={(e) => setResetCodeInput(e.target.value)}
-                        className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-mono text-body-md text-on-surface"
-                      />
-                      <input
-                        type="password"
-                        placeholder="New password (8+ characters)"
-                        value={resetNewPwd}
-                        onChange={(e) => setResetNewPwd(e.target.value)}
-                        className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
-                      />
-                      {resetError && <p className="font-body text-mono-sm text-primary-hover">{resetError}</p>}
+                      <div>
+                        <label htmlFor="reset-code" className="block font-label text-mono-sm text-on-surface-muted mb-1">
+                          6-Digit Reset Code
+                        </label>
+                        <input
+                          id="reset-code"
+                          type="text"
+                          placeholder="6-digit reset code"
+                          value={resetCodeInput}
+                          onChange={(e) => setResetCodeInput(e.target.value)}
+                          className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-mono text-body-md text-on-surface"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="reset-new-pwd" className="block font-label text-mono-sm text-on-surface-muted mb-1">
+                          New Password
+                        </label>
+                        <input
+                          id="reset-new-pwd"
+                          type="password"
+                          placeholder="New password (8+ characters)"
+                          value={resetNewPwd}
+                          onChange={(e) => setResetNewPwd(e.target.value)}
+                          className="w-full rounded-md border border-border-stone bg-surface-tinted px-3.5 py-2 font-body text-body-md text-on-surface"
+                        />
+                      </div>
+                      {resetError && (
+                        <p role="alert" className="font-body text-mono-sm text-primary-hover">
+                          {resetError}
+                        </p>
+                      )}
                       <button
                         type="submit"
                         disabled={isSubmitting}
@@ -634,7 +655,7 @@ export function AuthModal({
                       }`}
                     />
                     {!loginIdentifierValid && (
-                      <p className="mt-1 font-body text-[12px] text-primary-hover">
+                      <p role="alert" className="mt-1 font-body text-[12px] text-primary-hover">
                         Enter a valid email (e.g. shop@domain.in) or 10-digit Indian mobile.
                       </p>
                     )}
@@ -691,7 +712,10 @@ export function AuthModal({
                   </div>
 
                   {loginError && (
-                    <div className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft">
+                    <div
+                      role="alert"
+                      className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft"
+                    >
                       {loginError}
                     </div>
                   )}
@@ -782,7 +806,10 @@ export function AuthModal({
                   )}
 
                   {otpError && (
-                    <div className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft">
+                    <div
+                      role="alert"
+                      className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft"
+                    >
                       {otpError}
                     </div>
                   )}
@@ -1019,7 +1046,10 @@ export function AuthModal({
                   </label>
 
                   {signupError && (
-                    <div className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft">
+                    <div
+                      role="alert"
+                      className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft"
+                    >
                       {signupError}
                     </div>
                   )}
@@ -1118,7 +1148,10 @@ export function AuthModal({
                   </div>
 
                   {signupError && (
-                    <div className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft">
+                    <div
+                      role="alert"
+                      className="p-2.5 rounded-sm bg-primary-soft border border-primary/40 font-body text-mono-sm text-on-primary-soft"
+                    >
                       {signupError}
                     </div>
                   )}

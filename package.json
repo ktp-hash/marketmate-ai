@@ -5,7 +5,9 @@
   "type": "module",
   "description": "MarketMate AI — Smart Marketing Assistant for Indian Small Businesses",
   "scripts": {
-    "build": "cd frontend && npm install && npm run build"
+    "build": "cd frontend && npm install && npm run build",
+    "test": "cd frontend && npm test",
+    "lint": "cd frontend && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

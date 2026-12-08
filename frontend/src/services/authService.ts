@@ -1,4 +1,5 @@
 import { AuthSession, AuthUser, Business, LanguageCode } from '../types';
+import { sanitizeIdentifier, sanitizeText } from '../utils/sanitize';
 import { isBackendKnownOffline } from './api';
 
 const ACCOUNTS_STORAGE_KEY = 'marketmate_accounts_v1';
@@ -179,7 +180,7 @@ export async function signInWithEmail(
   password: string,
   rememberMe: boolean
 ): Promise<{ session: AuthSession; businessSnapshot?: Business }> {
-  const trimmed = identifierInput.trim();
+  const trimmed = sanitizeIdentifier(identifierInput, 100);
   const normalizedEmail = trimmed.toLowerCase();
   const normalizedPhone = normalizeIndianPhone(trimmed);
   const accounts = readAccounts();
@@ -452,7 +453,8 @@ export async function registerShopAccount(params: {
   password: string;
   business: Business;
 }): Promise<AuthSession> {
-  const trimmed = params.contact.trim();
+  const trimmed = sanitizeIdentifier(params.contact, 100);
+  const cleanFullName = sanitizeText(params.fullName, 80);
   const isEmail = isValidEmail(trimmed);
   const email = isEmail ? trimmed.toLowerCase() : undefined;
   const phone = !isEmail ? normalizeIndianPhone(trimmed) : undefined;
@@ -471,7 +473,7 @@ export async function registerShopAccount(params: {
 
   const account: StoredAccount = {
     id,
-    fullName: params.fullName.trim(),
+    fullName: cleanFullName,
     email,
     phone,
     passwordHash,

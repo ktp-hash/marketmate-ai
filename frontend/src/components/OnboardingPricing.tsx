@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Check, Plus, ShieldCheck, Store, Trash2 } from 'lucide-react';
 import { formatINR } from '../data/demoSeeds';
 import { Business, LanguageCode } from '../types';
+import { sanitizePositiveNumber, sanitizeText } from '../utils/sanitize';
 
 interface OnboardingPricingProps {
   activeBusiness: Business;
@@ -75,15 +76,19 @@ export function OnboardingPricing({
     }
     setIsSaving(true);
     try {
+      const cleanName = sanitizeText(name, 80);
+      const cleanCity = sanitizeText(city, 50) || 'Bengaluru';
+      const cleanLocality = sanitizeText(locality, 60);
+      const cleanHero = sanitizeText(heroProductName, 100) || `${cleanName} Combo`;
       await onCreateCustomBusiness({
-        name: name.trim(),
+        name: cleanName,
         category,
-        city: city.trim() || 'Bengaluru',
-        locality: locality.trim(),
+        city: cleanCity,
+        locality: cleanLocality,
         vibe,
         language,
-        heroProductName: heroProductName.trim() || `${name.trim()} Combo`,
-        heroProductPrice: Number(heroProductPrice) || 199,
+        heroProductName: cleanHero,
+        heroProductPrice: sanitizePositiveNumber(heroProductPrice, 199, 10, 100000),
       });
     } finally {
       setIsSaving(false);
@@ -92,14 +97,15 @@ export function OnboardingPricing({
 
   const handleAddProduct = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newProdName.trim()) {
+    const cleanProd = sanitizeText(newProdName, 100);
+    if (!cleanProd) {
       onToast('Enter a product name first');
       return;
     }
     await onAddProduct({
-      name: newProdName.trim(),
-      price_inr: Number(newProdPrice) || 199,
-      margin_pct: Number(newProdMargin) || 60,
+      name: cleanProd,
+      price_inr: sanitizePositiveNumber(newProdPrice, 199, 5, 100000),
+      margin_pct: sanitizePositiveNumber(newProdMargin, 60, 5, 95),
       description: `Added for ${activeBusiness.name}`,
       is_hero: false,
     });
