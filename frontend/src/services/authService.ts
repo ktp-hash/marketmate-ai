@@ -1,4 +1,5 @@
 import { AuthSession, AuthUser, Business, LanguageCode } from '../types';
+import { isBackendKnownOffline } from './api';
 
 const ACCOUNTS_STORAGE_KEY = 'marketmate_accounts_v1';
 const SESSION_STORAGE_KEY = 'marketmate_session_v1';
@@ -199,12 +200,19 @@ export async function signInWithEmail(
     throw new Error('Incorrect password. Please try again or use "Forgot password?".');
   }
 
-  // Optional backend session sync (non-blocking)
-  fetch('/api/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ identifier: trimmed, passwordHash: candidateHash }),
-  }).catch(() => {});
+  // Optional backend session sync (3s timeout, skipped if backend offline)
+  if (!isBackendKnownOffline()) {
+    const controller = new AbortController();
+    const t = window.setTimeout(() => controller.abort(), 3000);
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: trimmed, passwordHash: candidateHash }),
+      signal: controller.signal,
+    })
+      .catch(() => {})
+      .finally(() => window.clearTimeout(t));
+  }
 
   const user: AuthUser = {
     id: account.id,
@@ -476,19 +484,26 @@ export async function registerShopAccount(params: {
 
   writeAccounts([...accounts, account]);
 
-  // Optional backend sync (non-blocking)
-  fetch('/api/auth/register', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      id,
-      fullName: account.fullName,
-      email: account.email,
-      phone: account.phone,
-      passwordHash,
-      businessId: account.businessId,
-    }),
-  }).catch(() => {});
+  // Optional backend sync (3s timeout, skipped if backend offline)
+  if (!isBackendKnownOffline()) {
+    const controller = new AbortController();
+    const t = window.setTimeout(() => controller.abort(), 3000);
+    fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id,
+        fullName: account.fullName,
+        email: account.email,
+        phone: account.phone,
+        passwordHash,
+        businessId: account.businessId,
+      }),
+      signal: controller.signal,
+    })
+      .catch(() => {})
+      .finally(() => window.clearTimeout(t));
+  }
 
   const user: AuthUser = {
     id,

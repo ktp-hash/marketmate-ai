@@ -12,6 +12,11 @@ import { SegmentsFestivals } from './components/SegmentsFestivals';
 import { Toast } from './components/Toast';
 import { api } from './services/api';
 import {
+  buildClientFallbackContent,
+  DEFAULT_FESTIVALS,
+  DEMO_BUSINESSES_LIST,
+} from './services/localFallback';
+import {
   buildLocalCustomBusiness,
   clearSession,
   getAccountBusinessSnapshot,
@@ -195,7 +200,10 @@ export default function App() {
   );
   const [accountSettingsOpen, setAccountSettingsOpen] = useState(false);
 
-  const [businesses, setBusinesses] = useState<Business[]>([INITIAL_BUSINESS]);
+  const [businesses, setBusinesses] = useState<Business[]>(DEMO_BUSINESSES_LIST);
+  const businessesRef = useRef<Business[]>(businesses);
+  businessesRef.current = businesses;
+  const didHydrateRef = useRef(false);
   const [activeBusinessId, setActiveBusinessId] = useState<string>(INITIAL_BUSINESS.id);
   const [language, setLanguage] = useState<LanguageCode>('hinglish');
   const [aiMode, setAiMode] = useState<AiMode>('fallback');
@@ -206,7 +214,7 @@ export default function App() {
   const [insights, setInsights] = useState<OptimizationInsight[]>(INITIAL_INSIGHTS);
   const [appliedOptimizations, setAppliedOptimizations] = useState<string[]>([]);
 
-  const [festivals, setFestivals] = useState<FestivalMoment[]>([]);
+  const [festivals, setFestivals] = useState<FestivalMoment[]>(DEFAULT_FESTIVALS);
 
   // Content Studio state
   const [selectedProduct, setSelectedProduct] = useState<string>(INITIAL_BUSINESS.products[0].name);
@@ -214,7 +222,16 @@ export default function App() {
   const [selectedSegment, setSelectedSegment] = useState<string>(INITIAL_BUSINESS.segments[0].name);
   const [offerPrice, setOfferPrice] = useState<number>(INITIAL_BUSINESS.products[0].price_inr);
   const [studioTab, setStudioTab] = useState<'whatsapp' | 'instagram' | 'reel' | 'poster'>('whatsapp');
-  const [generatedKit, setGeneratedKit] = useState<GeneratedContentKit | null>(null);
+  const [generatedKit, setGeneratedKit] = useState<GeneratedContentKit | null>(() =>
+    buildClientFallbackContent({
+      business: INITIAL_BUSINESS,
+      product: INITIAL_BUSINESS.products[0].name,
+      goal: 'Boost Footfall',
+      segment: INITIAL_BUSINESS.segments[0].name,
+      offerPrice: INITIAL_BUSINESS.products[0].price_inr,
+      language: 'hinglish',
+    })
+  );
   const [isGeneratingKit, setIsGeneratingKit] = useState<boolean>(false);
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -273,7 +290,8 @@ export default function App() {
       bizOverride?: Business
     ) => {
       setIsGeneratingKit(true);
-      const ctx = bizOverride || businesses.find((b) => b.id === bizId) || activeBusiness;
+      const list = businessesRef.current;
+      const ctx = bizOverride || list.find((b) => b.id === bizId) || list[0];
       try {
         const kit = await api.generateContent({
           businessId: bizId,
@@ -301,7 +319,7 @@ export default function App() {
         setIsGeneratingKit(false);
       }
     },
-    [activeBusiness, businesses]
+    []
   );
 
   const runSimulationAndCoach = useCallback(
@@ -312,7 +330,8 @@ export default function App() {
       animateDays = false,
       bizOverride?: Business
     ): Promise<SimulationResult | null> => {
-      const ctx = bizOverride || businesses.find((b) => b.id === bizId) || activeBusiness;
+      const list = businessesRef.current;
+      const ctx = bizOverride || list.find((b) => b.id === bizId) || list[0];
       const businessContext = {
         id: ctx.id,
         key: ctx.key,
@@ -352,7 +371,7 @@ export default function App() {
         return null;
       }
     },
-    [activeBusiness, businesses]
+    []
   );
 
   const switchBusiness = useCallback(
@@ -375,8 +394,10 @@ export default function App() {
     [language, refreshContentKit, runSimulationAndCoach, selectedGoal]
   );
 
-  // Initial hydrate from backend + restore saved custom user shop if signed in
+  // Initial hydrate from backend + restore saved custom user shop if signed in (run once)
   useEffect(() => {
+    if (didHydrateRef.current) return;
+    didHydrateRef.current = true;
     (async () => {
       try {
         const [health, bizRes, festRes] = await Promise.all([
@@ -553,9 +574,9 @@ export default function App() {
     const nextApplied = [...appliedOptimizations, insight.id];
     setAppliedOptimizations(nextApplied);
 
-    if (activeBusiness.activeCampaign?.id) {
+    if (activeBusiness.activeCampaign) {
       try {
-        const { campaign } = await api.applyPlanOptimization(activeBusiness.activeCampaign.id, insight.id);
+        const { campaign } = await api.applyPlanOptimization(activeBusiness.activeCampaign, insight.id);
         setBusinesses((prev) =>
           prev.map((b) => (b.id === activeBusiness.id ? { ...b, activeCampaign: campaign } : b))
         );
@@ -762,10 +783,61 @@ export default function App() {
           activeTab={studioTab}
           generatedKit={generatedKit}
           isGenerating={isGeneratingKit}
-          onChangeProduct={setSelectedProduct}
-          onChangeGoal={setSelectedGoal}
-          onChangeSegment={setSelectedSegment}
-          onChangePrice={setOfferPrice}
+          onChangeProduct={(prod) => {
+            setSelectedProduct(prod);
+            const found = activeBusiness.products.find((p) => p.name === prod);
+            const nextPrice = found ? found.price_inr : offerPrice;
+            setOfferPrice(nextPrice);
+            setGeneratedKit(
+              buildClientFallbackContent({
+                business: activeBusiness,
+                product: prod,
+                goal: selectedGoal,
+                segment: selectedSegment,
+                offerPrice: nextPrice,
+                language,
+              })
+            );
+          }}
+          onChangeGoal={(goal) => {
+            setSelectedGoal(goal);
+            setGeneratedKit(
+              buildClientFallbackContent({
+                business: activeBusiness,
+                product: selectedProduct,
+                goal,
+                segment: selectedSegment,
+                offerPrice,
+                language,
+              })
+            );
+          }}
+          onChangeSegment={(seg) => {
+            setSelectedSegment(seg);
+            setGeneratedKit(
+              buildClientFallbackContent({
+                business: activeBusiness,
+                product: selectedProduct,
+                goal: selectedGoal,
+                segment: seg,
+                offerPrice,
+                language,
+              })
+            );
+          }}
+          onChangePrice={(price) => {
+            setOfferPrice(price);
+            setGeneratedKit(
+              buildClientFallbackContent({
+                business: activeBusiness,
+                product: selectedProduct,
+                goal: selectedGoal,
+                segment: selectedSegment,
+                offerPrice: price,
+                language,
+              })
+            );
+          }}
           onChangeLanguage={handleChangeLanguage}
           onChangeTab={setStudioTab}
           onGenerateKit={async () => {
