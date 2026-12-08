@@ -24,6 +24,12 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/setupTests.ts',
     css: false,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/types/**', 'src/main.tsx', 'src/setupTests.ts', 'src/vite-env.d.ts'],
+      clean: false,
+    },
   },
   server: {
     port: 5173,

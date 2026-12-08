@@ -16,6 +16,8 @@ frontend/node_modules/
 # Build & deployment outputs
 dist/
 frontend/dist/
+coverage/
+frontend/coverage/
 .vercel/
 build/
 

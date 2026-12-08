@@ -419,6 +419,9 @@ export const DEFAULT_FESTIVALS: FestivalMoment[] = [
   },
 ];
 
+/**
+ * Computes discount percentage and verifies the <=30% margin-safe INR guardrail.
+ */
 export function computeClientGuardrail(offerPrice: number, originalPrice?: number, marginPct = 60): DiscountGuardrail {
   const orig = originalPrice && originalPrice > offerPrice ? originalPrice : Math.round(offerPrice * 1.25);
   const rawDiscount = Math.round(((orig - offerPrice) / orig) * 100);
@@ -441,6 +444,9 @@ export function computeClientGuardrail(offerPrice: number, originalPrice?: numbe
   };
 }
 
+/**
+ * Generates localized WhatsApp, Instagram, 20s Reel, and Poster copy when the backend is unavailable.
+ */
 export function buildClientFallbackContent(params: {
   business?: Partial<Business>;
   product: string;
@@ -561,6 +567,9 @@ export function buildClientFallbackContent(params: {
   };
 }
 
+/**
+ * Simulates 7-day (Mon-Sun) WhatsApp vs. Instagram reach, clicks, redemptions, and INR ROI.
+ */
 export function simulateClientCampaign(params: {
   business?: Partial<Business>;
   offerPrice: number;
@@ -654,6 +663,9 @@ export function simulateClientCampaign(params: {
   };
 }
 
+/**
+ * Produces quantified AI Optimization Coach recommendations tailored to the active business.
+ */
 export function buildClientOptimizations(business?: Partial<Business>): {
   aiMode: 'fallback';
   summary: string;
@@ -698,6 +710,9 @@ export function buildClientOptimizations(business?: Partial<Business>): {
   };
 }
 
+/**
+ * Creates a default 7-day multi-channel campaign schedule for a chosen festival or moment.
+ */
 export function buildClientCampaign(params: {
   businessId: string;
   event: string;
@@ -727,6 +742,9 @@ export function buildClientCampaign(params: {
   };
 }
 
+/**
+ * Builds 3 hyper-local Indian customer personas for a custom business profile.
+ */
 export function buildLocalSegments(business: Business): CustomerSegment[] {
   return [
     {

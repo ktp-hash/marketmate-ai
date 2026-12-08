@@ -731,7 +731,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div id="top" className="min-h-screen flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-spotlight focus:text-on-spotlight focus:font-label focus:text-label-lg focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <Navbar
         aiMode={aiMode}
         session={session}
@@ -743,7 +750,7 @@ export default function App() {
         onSignOut={handleSignOut}
       />
 
-      <main id="top" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <HeroSection
           activeBusiness={activeBusiness}
           language={language}
@@ -876,6 +883,30 @@ export default function App() {
           onToast={showToast}
         />
       </main>
+
+      <footer className="border-t border-border-stone bg-surface/80 py-8 px-6 mt-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="flex flex-col gap-1">
+            <span className="font-headline text-title-md text-on-surface">
+              MarketMate AI — Built for 60M+ Indian Small Businesses
+            </span>
+            <span className="font-body text-mono-sm text-on-surface-muted">
+              Localized WhatsApp &amp; Instagram campaigns in English, Hinglish &amp; हिंदी • ₹0 / ₹299 / ₹799
+            </span>
+          </div>
+          <nav aria-label="Footer navigation" className="flex items-center gap-5 font-label text-mono-sm text-on-surface-muted">
+            <a href="#workspace" className="hover:text-on-surface">
+              Command Center
+            </a>
+            <a href="#content-studio" className="hover:text-on-surface">
+              Content Studio
+            </a>
+            <a href="#pricing" className="hover:text-on-surface">
+              Pricing in ₹
+            </a>
+          </nav>
+        </div>
+      </footer>
 
       <MobileNav />
       <Toast message={toastMsg} />

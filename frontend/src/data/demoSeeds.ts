@@ -76,6 +76,9 @@ export const HERO_PREVIEW_DATA: Record<'cafe' | 'boutique' | 'baker', HeroBusine
   },
 };
 
+/**
+ * Formats a numeric INR value using Indian digit grouping (e.g. ₹46,800).
+ */
 export function formatINR(amount: number): string {
   return '₹' + Math.round(amount || 0).toLocaleString('en-IN');
 }

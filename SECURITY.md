@@ -10,7 +10,7 @@
 
 - **Password Hashing:** Registered shop passwords are salted and hashed in the browser using Web Crypto **SHA-256** (`crypto.subtle.digest`) via [`frontend/src/services/authService.ts`](frontend/src/services/authService.ts) before persisting to `localStorage` (`marketmate_accounts_v1`) or syncing to `/api/auth/*`. Raw passwords are never stored.
 - **Input Sanitization:** User-entered business names, localities, product descriptions, and auth identifiers pass through [`frontend/src/utils/sanitize.ts`](frontend/src/utils/sanitize.ts) to strip HTML tags and control characters, and backend payloads are validated with **Zod** schemas.
-- **HTTP Security Headers:** [`vercel.json`](vercel.json) enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- **HTTP Security Headers:** [`vercel.json`](vercel.json) enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
 
 ## Reporting a Vulnerability
 

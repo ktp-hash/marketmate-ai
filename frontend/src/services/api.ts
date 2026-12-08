@@ -18,6 +18,7 @@ import {
   DEMO_BUSINESSES_LIST,
   simulateClientCampaign,
 } from './localFallback';
+import { sanitizePositiveNumber, sanitizeText } from '../utils/sanitize';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 const REQUEST_TIMEOUT_MS = 3000;
@@ -25,6 +26,9 @@ const CUSTOM_BUSINESSES_KEY = 'marketmate_custom_businesses_v1';
 
 let backendKnownOffline = false;
 
+/**
+ * Returns whether the backend API was detected as unreachable in the current session.
+ */
 export function isBackendKnownOffline(): boolean {
   return backendKnownOffline;
 }
@@ -40,6 +44,9 @@ function loadLocalCustomBusinesses(): Business[] {
   }
 }
 
+/**
+ * Persists a custom business profile to browser localStorage for offline/serverless continuity.
+ */
 export function saveLocalCustomBusiness(business: Business) {
   try {
     const existing = loadLocalCustomBusinesses().filter((b) => b.id !== business.id);
@@ -232,19 +239,26 @@ export const api = {
     offerPrice: number;
     language: LanguageCode;
   }): Promise<GeneratedContentKit> => {
+    const cleanPayload = {
+      ...payload,
+      product: sanitizeText(payload.product, 100),
+      goal: sanitizeText(payload.goal, 60),
+      segment: sanitizeText(payload.segment, 80),
+      offerPrice: sanitizePositiveNumber(payload.offerPrice, 199, 10, 100000),
+    };
     try {
       return await request<GeneratedContentKit>('/generate-content', {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify(cleanPayload),
       });
     } catch {
       return buildClientFallbackContent({
-        business: payload.businessContext,
-        product: payload.product,
-        goal: payload.goal,
-        segment: payload.segment,
-        offerPrice: payload.offerPrice,
-        language: payload.language,
+        business: cleanPayload.businessContext,
+        product: cleanPayload.product,
+        goal: cleanPayload.goal,
+        segment: cleanPayload.segment,
+        offerPrice: cleanPayload.offerPrice,
+        language: cleanPayload.language,
       });
     }
   },
