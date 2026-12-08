@@ -76,4 +76,23 @@ describe('MarketMate AI App', () => {
     });
     expect(screen.getByRole('status')).toHaveTextContent(/Language switched to Hinglish/i);
   });
+
+  it('simulates 7-day campaign ROI and applies AI Coach optimization to update state', async () => {
+    await act(async () => {
+      render(<App />);
+    });
+
+    expect(screen.getByText('₹46,800')).toBeInTheDocument();
+
+    const applyBtn = screen.getByRole('button', { name: /Apply to Planner/i });
+    await act(async () => {
+      fireEvent.click(applyBtn);
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('₹59,900')).toBeInTheDocument();
+      expect(screen.getByText(/x projected/i)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Applied to Planner ✓/i })).toBeDisabled();
+    });
+  });
 });

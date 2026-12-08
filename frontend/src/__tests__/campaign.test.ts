@@ -9,21 +9,37 @@ import {
 import { sanitizeIdentifier, sanitizePositiveNumber, sanitizeText } from '../utils/sanitize';
 
 describe('Campaign Generator, Simulator & Guardrails', () => {
-  it('generates localized WhatsApp, Instagram, Reel & Poster copy for English, Hinglish, and Hindi', () => {
+  it('changes campaign generation output dynamically by business category, locality, and language', () => {
     const cafe = DEMO_BUSINESSES_LIST[0];
+    const boutique = DEMO_BUSINESSES_LIST[1];
 
-    const hinglishKit = buildClientFallbackContent({
+    const enCafe = buildClientFallbackContent({
       business: cafe,
       product: cafe.products[0].name,
       goal: 'Boost Footfall',
       segment: cafe.segments[0].name,
       offerPrice: 199,
+      language: 'en',
+    });
+    expect(enCafe.whatsapp_broadcast.body).toContain('Indiranagar');
+    expect(enCafe.whatsapp_broadcast.body).toContain('₹199');
+    expect(enCafe.instagram_caption.hashtags).toContain('#Indiranagar');
+
+    const hinglishBoutique = buildClientFallbackContent({
+      business: boutique,
+      product: boutique.products[0].name,
+      goal: 'Festive Rush',
+      segment: boutique.segments[0].name,
+      offerPrice: 1499,
       language: 'hinglish',
     });
-    expect(hinglishKit.whatsapp_broadcast.body).toContain('₹199');
-    expect(hinglishKit.reel_script_20s.scenes).toHaveLength(3);
+    expect(hinglishBoutique.whatsapp_broadcast.body).toContain('MI Road');
+    expect(hinglishBoutique.whatsapp_broadcast.body).toContain('Jaipur Ethnic Studio');
+    expect(hinglishBoutique.whatsapp_broadcast.body).toContain('₹1,499');
+    expect(hinglishBoutique.instagram_caption.hashtags).toContain('#MIRoad');
+    expect(hinglishBoutique.whatsapp_broadcast.body).not.toEqual(enCafe.whatsapp_broadcast.body);
 
-    const hindiKit = buildClientFallbackContent({
+    const hindiCafe = buildClientFallbackContent({
       business: cafe,
       product: cafe.products[0].name,
       goal: 'Festive Rush',
@@ -31,8 +47,8 @@ describe('Campaign Generator, Simulator & Guardrails', () => {
       offerPrice: 199,
       language: 'hi',
     });
-    expect(hindiKit.whatsapp_broadcast.body).toContain('सिर्फ़ ₹199');
-    expect(hindiKit.promo_poster_copy.price_tag).toBe('₹199');
+    expect(hindiCafe.whatsapp_broadcast.body).toContain('सिर्फ़ ₹199');
+    expect(hindiCafe.promo_poster_copy.price_tag).toBe('₹199');
   });
 
   it('enforces <=30% discount guardrail and flags excessive discounts', () => {
