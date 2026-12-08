@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom';
+import React from 'react';
 import { vi } from 'vitest';
 
 function createMemoryStorage(): Storage {
@@ -56,3 +57,12 @@ Element.prototype.scrollIntoView = vi.fn();
 vi.mock('canvas-confetti', () => ({
   default: vi.fn(),
 }));
+
+vi.mock('recharts', async () => {
+  const actual = await vi.importActual<typeof import('recharts')>('recharts');
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: React.ReactNode }) =>
+      React.createElement('div', { style: { width: 640, height: 240 } }, children),
+  };
+});

@@ -794,3 +794,13 @@ export function buildLocalSegments(business: Business): CustomerSegment[] {
     },
   ];
 }
+
+export const INITIAL_BUSINESS: Business = DEMO_BUSINESSES_LIST[0];
+
+export const INITIAL_SIMULATION: SimulationResult = simulateClientCampaign({
+  business: INITIAL_BUSINESS,
+  offerPrice: 199,
+  appliedOptimizations: [],
+});
+
+export const INITIAL_INSIGHTS: OptimizationInsight[] = buildClientOptimizations(INITIAL_BUSINESS).insights;

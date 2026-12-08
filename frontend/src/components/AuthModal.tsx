@@ -122,14 +122,22 @@ export function AuthModal({
     setResetError(null);
   }, [initialMode, isOpen]);
 
-  // Escape closes modal
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // Escape closes modal, focus close button on open & restore trigger focus on close
   useEffect(() => {
     if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    window.setTimeout(() => closeBtnRef.current?.focus(), 20);
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus();
+    };
   }, [isOpen, onClose]);
 
   // 30s OTP resend countdown
@@ -381,6 +389,7 @@ export function AuthModal({
       <div className="relative w-full max-w-5xl bg-surface border border-border-stone rounded-xl overflow-hidden shadow-2xl grid grid-cols-12 my-auto">
         {/* Close Button */}
         <button
+          ref={closeBtnRef}
           type="button"
           onClick={onClose}
           aria-label="Close authentication modal"

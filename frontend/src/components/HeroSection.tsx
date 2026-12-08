@@ -179,6 +179,7 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={cycleLang}
+                  aria-label="Switch preview language"
                   className="px-2.5 py-1 rounded-full border border-spotlight-border text-on-spotlight font-mono text-mono-sm hover:bg-spotlight-border transition-colors"
                 >
                   {langNames[language]}

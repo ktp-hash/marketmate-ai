@@ -8,7 +8,21 @@ import { generateContentKit, generateSegmentsForBusiness, generateOptimizationIn
 import { simulateSevenDayCampaign } from './analyticsEngine.js';
 
 const app = express();
-app.use(cors());
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:4173,https://marketmate-ai-chi.vercel.app')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Origin not allowed by CORS'));
+    },
+  })
+);
 app.use(express.json({ limit: '1mb' }));
 
 // Health check
@@ -148,16 +162,23 @@ app.get('/api/businesses/:id', (req, res) => {
   });
 });
 
+const patchBusinessSchema = z.object({
+  name: z.string().min(2).max(80).optional(),
+  category: z.string().min(2).max(60).optional(),
+  city: z.string().min(2).max(50).optional(),
+  locality: z.string().min(2).max(60).optional(),
+  vibe: z.string().min(2).max(40).optional(),
+  language: z.enum(['en', 'hinglish', 'hi']).optional(),
+  address_hint: z.string().max(120).optional(),
+});
+
 app.patch('/api/businesses/:id', (req, res) => {
+  const parsed = patchBusinessSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid business update', details: parsed.error.flatten() });
   const store = loadStore();
   const idx = store.businesses.findIndex((b) => b.id === req.params.id);
   if (idx === -1) return res.status(404).json({ error: 'Business not found' });
-  const allowed = ['name', 'category', 'city', 'locality', 'vibe', 'language', 'address_hint'];
-  for (const field of allowed) {
-    if (req.body[field] !== undefined) {
-      store.businesses[idx][field] = req.body[field];
-    }
-  }
+  Object.assign(store.businesses[idx], parsed.data);
   saveStore();
   res.json({ business: store.businesses[idx] });
 });
@@ -317,9 +338,19 @@ app.get('/api/festivals', (_req, res) => {
   res.json({ festivals });
 });
 
+const createCampaignSchema = z.object({
+  businessId: z.string().optional(),
+  event: z.string().min(2).max(80).default('Weekend Rush'),
+  goal: z.string().min(2).max(60).default('Boost Footfall'),
+  segment: z.string().min(2).max(80).default('Local Regulars'),
+  budget_inr: z.number().min(100).max(500000).default(1500),
+});
+
 app.post('/api/campaigns', (req, res) => {
+  const parsed = createCampaignSchema.safeParse(req.body || {});
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid campaign input', details: parsed.error.flatten() });
   const store = loadStore();
-  const { businessId, event = 'Weekend Rush', goal = 'Boost Footfall', segment = 'Local Regulars', budget_inr = 1500 } = req.body || {};
+  const { businessId, event, goal, segment, budget_inr } = parsed.data;
   const business = store.businesses.find((b) => b.id === businessId) || store.businesses[0];
 
   const campaign = {
@@ -417,12 +448,27 @@ async function handleOptimize(req, res) {
 app.post('/api/optimize', handleOptimize);
 app.post('/api/campaigns/:id/optimize', handleOptimize);
 
+const authRegisterSchema = z.object({
+  id: z.string().max(80).optional(),
+  fullName: z.string().min(2).max(80),
+  email: z.string().email().optional().nullable(),
+  phone: z.string().min(10).max(15).optional().nullable(),
+  passwordHash: z.string().min(8).max(128),
+  businessId: z.string().max(80).optional(),
+});
+
+const authLoginSchema = z.object({
+  identifier: z.string().min(3).max(100),
+  passwordHash: z.string().min(8).max(128),
+});
+
 // Auth Session Endpoints (stores SHA-256 hashed credentials only)
 app.post('/api/auth/register', (req, res) => {
-  const { id, fullName, email, phone, passwordHash, businessId } = req.body || {};
-  if (!fullName || !passwordHash) {
-    return res.status(400).json({ error: 'Missing required registration fields' });
+  const parsed = authRegisterSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid registration payload', details: parsed.error.flatten() });
   }
+  const { id, fullName, email, phone, passwordHash, businessId } = parsed.data;
   const store = loadStore();
   store.users = store.users || [];
   store.users.push({
@@ -439,7 +485,11 @@ app.post('/api/auth/register', (req, res) => {
 });
 
 app.post('/api/auth/login', (req, res) => {
-  const { identifier, passwordHash } = req.body || {};
+  const parsed = authLoginSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid login payload', details: parsed.error.flatten() });
+  }
+  const { identifier, passwordHash } = parsed.data;
   const store = loadStore();
   const users = store.users || [];
   const found = users.find(
